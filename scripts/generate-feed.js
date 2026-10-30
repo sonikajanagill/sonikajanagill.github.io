@@ -2,6 +2,10 @@
 /**
  * Generate RSS feed (feed.xml) from articles-data.js
  * Run: node scripts/generate-feed.js
+ *
+ * Items already in feed.xml are kept exactly as they are (keyed by guid), so
+ * hand-edited pubDates and categories survive. Only articles missing from the
+ * feed get a generated item. Delete an item from feed.xml to regenerate it.
  */
 
 const fs = require('fs');
@@ -58,8 +62,28 @@ function escapeXml(str) {
         .replace(/'/g, '&apos;');
 }
 
+// Existing items, keyed by guid, so hand edits are preserved
+const feedPath = path.join(__dirname, '..', 'feed.xml');
+const existingFeed = fs.existsSync(feedPath) ? fs.readFileSync(feedPath, 'utf8') : '';
+const existingItems = new Map();
+for (const [block] of existingFeed.matchAll(/    <item>[\s\S]*?<\/item>\n/g)) {
+    const guid = block.match(/<guid[^>]*>([^<]+)<\/guid>/);
+    if (guid) existingItems.set(guid[1], block);
+}
+const previousBuildDate = (existingFeed.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/) || [])[1];
+
 // Generate RSS feed
-const buildDate = new Date().toUTCString();
+const added = [];
+const itemsXml = articlesData.map(article => {
+    const guid = `${site.link}/${article.url}`;
+    if (existingItems.has(guid)) return existingItems.get(guid);
+    added.push(article.title);
+    return buildItem(article);
+}).join('\n');
+
+// Only bump lastBuildDate when the feed's contents actually change
+const removed = [...existingItems.keys()].filter(guid => !articlesData.some(a => `${site.link}/${a.url}` === guid));
+const buildDate = (added.length || removed.length || !previousBuildDate) ? new Date().toUTCString() : previousBuildDate;
 
 let feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -74,14 +98,12 @@ let feed = `<?xml version="1.0" encoding="UTF-8"?>
     <webMaster>${site.email} (${site.author})</webMaster>
 `;
 
-// Add articles as items
-for (const article of articlesData) {
+function buildItem(article) {
     const pubDate = dateToRFC822(article.date);
     const tags = Array.isArray(article.tags) ? article.tags : [article.tag];
     const categories = tags.map(tag => `        <category>${escapeXml(tag)}</category>`).join('\n');
     
-    feed += `
-    <item>
+    return `    <item>
         <title>${escapeXml(article.title)}</title>
         <description>${escapeXml(article.description)}</description>
         <link>${site.link}/${article.url}</link>
@@ -93,11 +115,12 @@ ${categories}
 `;
 }
 
-feed += `</channel>
+feed += `
+${itemsXml}</channel>
 </rss>
 `;
 
-// Write feed
-const feedPath = path.join(__dirname, '..', 'feed.xml');
 fs.writeFileSync(feedPath, feed);
 console.log(`✓ Generated feed.xml with ${articlesData.length} articles`);
+if (added.length) console.log(`  Added: ${added.join('; ')}`);
+if (removed.length) console.log(`  Removed (no longer in articles-data.js): ${removed.join('; ')}`);

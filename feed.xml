@@ -5,10 +5,24 @@
     <description>Google Developer Expert in Cloud AI &amp; Google Cloud sharing insights on AI, MLOps, Cloud Architecture, and Enterprise Transformation</description>
     <link>https://sonikajanagill.com</link>
     <language>en-gb</language>
-    <lastBuildDate>Fri, 25 Apr 2026 18:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Sep 2026 15:48:18 GMT</lastBuildDate>
     <atom:link href="https://sonikajanagill.com/feed.xml" rel="self" type="application/rss+xml"/>
     <managingEditor>sonika.janagill@gmail.com (Sonika Janagill)</managingEditor>
     <webMaster>sonika.janagill@gmail.com (Sonika Janagill)</webMaster>
+
+    <item>
+        <title>Models Are Commodities. Harnesses Are Moats.</title>
+        <description>Every engineering team has access to the same frontier models. The teams winning in production are not building better models: they are building better harnesses. Agent = Model + Harness. The model is available to everyone. The harness is your moat.</description>
+        <link>https://sonikajanagill.com/articles/harness-engineering-general/</link>
+        <guid isPermaLink="true">https://sonikajanagill.com/articles/harness-engineering-general/</guid>
+        <pubDate>15 May 2026 12:00:00 GMT</pubDate>
+        <author>sonika.janagill@gmail.com (Sonika Janagill)</author>
+        <category>AI Agents</category>
+        <category>MLOps</category>
+        <category>Software Architecture</category>
+        <category>Enterprise AI</category>
+        <category>Harness Engineering</category>
+    </item>
 
     <item>
         <title>Instructions. Skills. Tools. How Google Embedded Skills Into Every Layer of Its Agent Stack</title>
