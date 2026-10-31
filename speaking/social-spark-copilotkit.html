@@ -381,7 +381,7 @@ html.m #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:56px;ali
     <tr class="rv" style="--i:1"><td><b>Shared state</b></td><td class="mono">state["pipeline_stage"]</td><td>StagePanel reads state.pipeline_stage</td><td>No step shows as current</td></tr>
     <tr class="rv" style="--i:2"><td><b>Approval</b></td><td class="mono">require_confirmation=True</td><td>ConfirmAction: adk_request_confirmation</td><td>Nothing renders, "yes" does nothing</td></tr>
     <tr class="rv" style="--i:3"><td><b>Images</b></td><td>current_image_display_url, /outputs</td><td>Markdown image, /outputs route</td><td>Broken link after deploy</td></tr>
-    <tr class="rv" style="--i:4"><td><b>Streaming</b></td><td>Model Armor turns streaming off</td><td>Chat shows each reply whole</td><td>No token-by-token promise</td></tr>
+    <tr class="rv" style="--i:4"><td><b>Streaming</b></td><td>AG-UI events stream over SSE</td><td>/api/adk proxy passes the stream through</td><td>The reply lands in one lump</td></tr>
     <tr class="rv" style="--i:5"><td><b>Credentials</b></td><td>Engine needs a bearer token</td><td>lib/backend.ts mints it on the server</td><td>A token in the browser</td></tr>
   </table>
 </section>
