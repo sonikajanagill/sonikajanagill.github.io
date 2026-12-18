@@ -51,7 +51,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 2rem;
-    border-bottom: 2px solid var(--text-primary);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 1rem;
 }
 .ed-section-head h2 {
@@ -75,57 +75,53 @@
     padding-bottom: 0.3rem;
 }
 
-/* --- 1. Hero (type-led) -------------------------------------- */
+/* --- 1. Hero: editorial grid, hues follow the time of day ---- */
+/* Registered so the colour and glow position fade smoothly when the
+   phase changes (set from the visitor's clock, see index.html). */
+@property --g1 { syntax: '<color>'; inherits: true; initial-value: #F2A05F; }
+@property --g2 { syntax: '<color>'; inherits: true; initial-value: #C9B8E8; }
+@property --w1 { syntax: '<color>'; inherits: true; initial-value: #FAE0C8; }
+@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 80%; }
+@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 10%; }
+
 .ed-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        var(--hero-sky-top) 0%,
-        color-mix(in srgb, var(--hero-sky-bottom) 62%, var(--bg-main)) 74%,
-        var(--bg-main) 100%
-    );
+    background: linear-gradient(180deg, color-mix(in srgb, var(--w1) 60%, var(--bg-main)) 0%, var(--bg-main) 78%);
+    transition: --g1 .9s, --g2 .9s, --w1 .9s, --gx .9s, --gy .9s;
 }
-.ed-hero-backdrop {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 240px;
-    pointer-events: none;
-}
-.ed-hero-backdrop svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* Figures row: held to the same width as .ed-hero-inner and never stretched,
-   so the sun stays round and the tree keeps its shape */
-.ed-hero-scene {
+/* Architectural grid, tinted by the phase */
+.ed-hero::before {
+    content: "";
     position: absolute;
     inset: 0;
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 0 3rem;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--g2) 26%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--g2) 26%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, transparent 100%);
 }
-.ed-hero-scene svg { position: relative; overflow: visible; }
-
-/* Backdrop motion: turbines turn, pulses flow roots -> circuit canopy, nodes breathe, leaves drift.
-   Named ed-flow (not ed-pulse) to avoid clashing with the status-dot keyframe below. */
-@keyframes ed-spin  { to { transform: rotate(360deg); } }
-@keyframes ed-halo  { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.12); opacity: .15; } }
-@keyframes ed-flow  { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -400; } }
-@keyframes ed-node  { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-@keyframes ed-drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, 5px); } }
-
-/* The two leaf-circuit traces draw themselves in on load */
-.ed-hero-trace {
-    stroke-dasharray: 420;
-    animation: ed-draw 2.4s cubic-bezier(.4, 0, .2, 1) both;
+/* Sun by day, moon by night: a soft glow that crosses the hero */
+.ed-hero::after {
+    content: "";
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    pointer-events: none;
+    left: calc(var(--gx) - 320px);
+    top: calc(var(--gy) - 320px);
+    background: radial-gradient(circle, color-mix(in srgb, var(--g1) 40%, transparent) 0%, color-mix(in srgb, var(--g2) 16%, transparent) 44%, transparent 70%);
 }
-@keyframes ed-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
 
 .ed-hero-inner {
     position: relative;
     z-index: 2;
     max-width: 1160px;
     margin: 0 auto;
-    /* 16rem bottom padding clears the 240px hill band */
-    padding: 4rem 3rem 16rem;
+    padding: 4.25rem 3rem 3rem;
     animation: ed-rise .7s cubic-bezier(.4, 0, .2, 1) both;
 }
 @keyframes ed-rise {
@@ -133,34 +129,24 @@
     to   { opacity: 1; transform: translateY(0); }
 }
 
-.ed-status {
+.ed-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    background: rgba(255, 255, 255, .55);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--glow);
-    border-radius: 999px;
-    padding: 0.4rem 0.9rem;
-    margin-bottom: 1.75rem;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
     font-family: var(--font-label);
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-primary);
+    color: var(--primary);
 }
-[data-theme="dark"] .ed-status { background: rgba(26, 42, 34, .55); }
-.ed-status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--primary);
-    animation: ed-pulse 2s ease-in-out infinite;
-}
-@keyframes ed-pulse {
-    0%, 100% { opacity: 1;  transform: scale(1); }
-    50%      { opacity: .5; transform: scale(1.25); }
+.ed-kicker i {
+    display: inline-block;
+    width: 24px;
+    height: 1.5px;
+    background: var(--g1);
+    transition: background .9s;
 }
 
 /* The masthead headline. Not the name: the promise. */
@@ -196,36 +182,6 @@
 }
 .ed-hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
-/* Pill CTAs: same shape as .sj-cta-button, restated so the
-   homepage does not depend on that rule's padding. */
-.ed-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.75rem;
-    border-radius: 999px;
-    font-family: var(--font-label);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    text-decoration: none;
-    border: 2px solid var(--primary);
-    transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
-}
-.ed-btn-primary {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    box-shadow: 0 6px 20px var(--glow);
-}
-.ed-btn-primary:hover {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-    color: #fff;
-    transform: translateY(-2px);
-}
-.ed-btn-secondary { color: var(--primary); background: transparent; }
-.ed-btn-secondary:hover { background: var(--primary-soft); transform: translateY(-2px); }
-
 /* Portrait is a credit line, not the hero image */
 .ed-byline { display: flex; align-items: center; gap: 0.75rem; }
 .ed-byline img {
@@ -243,32 +199,114 @@
     color: var(--text-secondary);
 }
 
-/* --- 2. Venue marquee ---------------------------------------- */
-.ed-marquee {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-secondary);
-    overflow: hidden;
-    padding: 0.8rem 0;
+/* --- 1b. Featured hero (date-limited takeover) -------------- */
+/* While a featured item is live (see edFeatured in index.html) it takes the
+   hero spot; the default "Build with AI" hero returns when it expires. */
+.ed-hero-featured { position: absolute; inset: 0; }
+.ed-feat-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: filter .9s;
 }
-.ed-marquee-track {
+.ed-feat-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 68%;
+    display: block;
+}
+/* Left scrim keeps the text readable; bottom fade blends into the page */
+.ed-feat-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, color-mix(in srgb, var(--bg-main) 94%, transparent) 0%, color-mix(in srgb, var(--bg-main) 78%, transparent) 38%, transparent 72%),
+        linear-gradient(180deg, transparent 38%, color-mix(in srgb, var(--bg-main) 92%, transparent) 78%, var(--bg-main) 100%);
+}
+.ed-feat-tint { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
+/* Same painting, tinted by the time of day (no yellow tones) */
+.ed-hero--featured[data-phase="day"] .ed-feat-art { filter: saturate(1.05); }
+.ed-hero--featured[data-phase="day"] .ed-feat-tint { opacity: .5; mix-blend-mode: color; background: linear-gradient(180deg, #6FB9DD 0%, #A9D6E8 45%, transparent 85%); }
+.ed-hero--featured[data-phase="dusk"] .ed-feat-art { filter: brightness(.92) saturate(1.1); }
+.ed-hero--featured[data-phase="dusk"] .ed-feat-tint { opacity: .6; mix-blend-mode: color; background: linear-gradient(180deg, #8E78C8 0%, #D98FA8 50%, #F2A05F 100%); }
+.ed-hero--featured[data-phase="night"] .ed-feat-art { filter: brightness(.7) saturate(.85); }
+.ed-hero--featured[data-phase="night"] .ed-feat-tint { opacity: .6; mix-blend-mode: multiply; background: linear-gradient(180deg, #3A4A86 0%, #2E5668 55%, #25402F 100%); }
+[data-theme="dark"] .ed-hero--featured[data-phase="dawn"] .ed-feat-art,
+[data-theme="dark"] .ed-hero--featured[data-phase="day"] .ed-feat-art,
+[data-theme="dark"] .ed-hero--featured[data-phase="dusk"] .ed-feat-art { filter: brightness(.62) saturate(.9); }
+
+.ed-hero--featured::before, .ed-hero--featured::after { display: none; }
+.ed-hero--featured { background: var(--bg-main); }
+.ed-feat-copy { position: relative; z-index: 1; max-width: 640px; padding-bottom: 1.5rem; }
+.ed-feat-copy .ed-h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.ed-feat-copy .ed-lede { margin-bottom: 1.75rem; }
+.ed-hero--featured .ed-latest { position: relative; z-index: 1; }
+@media (max-width: 900px) {
+    .ed-feat-art::after {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--bg-main) 88%, transparent) 0%, color-mix(in srgb, var(--bg-main) 80%, transparent) 70%, var(--bg-main) 100%);
+    }
+}
+
+/* --- 1c. Latest strip (inside the hero) --------------------- */
+.ed-latest {
+    margin-top: 3.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--text-primary) 35%, transparent);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+.ed-latest-item { padding: 1.25rem 1.5rem 0.25rem 0; }
+.ed-latest-item + .ed-latest-item { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+.ed-latest-label {
     display: flex;
-    width: max-content;
-    gap: 2.5rem;
-    white-space: nowrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
     font-family: var(--font-label);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-tertiary);
-    animation: ed-marquee 34s linear infinite;
+    color: var(--secondary);
 }
-.ed-marquee-track .sep { color: var(--primary); }
-@keyframes ed-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ed-latest-label a { color: var(--text-tertiary); text-decoration: none; letter-spacing: 0.06em; }
+.ed-latest-label a:hover { color: var(--primary); }
+.ed-latest-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: 0.4rem;
+    text-wrap: balance;
+}
+a.ed-latest-title:hover { color: var(--primary); }
+.ed-latest-meta { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--text-secondary); }
+.ed-latest-chip {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.ed-numeral span span { display: inline; }
+.ed-numeral-link { color: inherit; text-decoration: none; transition: background 0.25s ease; }
+.ed-numeral-link:hover { background: var(--primary-soft); }
+.ed-numeral-link:hover b { color: var(--primary); }
+.ed-numeral-link:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 
 /* --- 3. Credential numerals ---------------------------------- */
-.ed-numerals { border-bottom: 1px solid var(--border); background: var(--bg-main); }
+.ed-numerals { background: var(--bg-main); }
 .ed-numerals-grid {
     max-width: 1160px;
     margin: 0 auto;
@@ -362,9 +400,8 @@
 
 /* --- 5. Speaking band ---------------------------------------- */
 .ed-speaking {
-    background: var(--pastel-1);
+    background: var(--bg-card);
     margin-top: 4rem;
-    border-top: 1px solid var(--border-subtle);
 }
 [data-theme="dark"] .ed-speaking { background: var(--bg-secondary); }
 .ed-speaking-grid {
@@ -405,46 +442,14 @@
 
 /* --- 6. Connect rows ----------------------------------------- */
 .ed-connect { padding: 3.5rem 3rem 4rem; }
-.ed-connect-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-bottom: 1.5rem;
-}
-.ed-connect-head h2 {
-    font-family: var(--font-heading);
-    font-size: 2.25rem;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    margin: 0;
-    color: var(--text-primary);
-}
-.ed-connect-head span { font-family: var(--font-label); font-size: 0.875rem; color: var(--text-secondary); }
-.ed-connect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; }
-.ed-connect-grid a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.9rem 0;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-label);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
-}
-.ed-connect-grid a:nth-child(n + 4) { border-bottom: 1px solid var(--border); }
-.ed-connect-grid a:hover { color: var(--primary); padding-left: 0.5rem; }
-.ed-connect-grid .arrow { font-size: 1.25rem; }
-
 /* --- Responsive ---------------------------------------------- */
 @media (max-width: 900px) {
-    .ed-wrap, .ed-hero-inner, .ed-hero-scene, .ed-numerals-grid, .ed-speaking-grid { padding-left: 2rem; padding-right: 2rem; }
+    .ed-wrap, .ed-hero-inner, .ed-numerals-grid, .ed-speaking-grid { padding-left: 2rem; padding-right: 2rem; }
     .ed-index, .ed-connect { padding-left: 2rem; padding-right: 2rem; }
     .ed-hero-grid, .ed-speaking-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .ed-latest { grid-template-columns: 1fr; }
+    .ed-latest-item, .ed-latest-item + .ed-latest-item { padding: 1.1rem 0; border-left: 0; }
+    .ed-latest-item + .ed-latest-item { border-top: 1px solid var(--border); }
     .ed-numerals-grid { grid-template-columns: repeat(2, 1fr); }
     .ed-numeral, .ed-numeral:first-child { padding: 1.5rem 1.25rem; border-left: 1px solid var(--border); }
     .ed-numeral:nth-child(odd) { padding-left: 0; border-left: 0; }
@@ -452,22 +457,70 @@
     .ed-row-thumb { display: none; }
     .ed-row-meta { grid-column: 2; text-align: left; }
     .ed-row-meta > div { display: inline; margin-right: 0.5rem; }
-    .ed-connect-grid { grid-template-columns: repeat(2, 1fr); gap: 0 1.5rem; }
-    .ed-connect-grid a:nth-child(n + 3) { border-bottom: 1px solid var(--border); }
 }
 @media (max-width: 600px) {
-    .ed-hero-inner { padding: 2.5rem 1.25rem 12rem; }
-    .ed-hero-scene { padding: 0 1.25rem; }
-    .ed-hero-backdrop, .ed-hero-backdrop svg { height: 170px; }
+    .ed-hero-inner { padding: 2.5rem 1.25rem 2rem; }
     .ed-section-head h2 { font-size: 2rem; }
-    .ed-connect-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ed-marquee-track,
-    .ed-hero-inner,
-    .ed-hero-trace,
-    .ed-status-dot,
-    .ed-hero-hills *,
-    .ed-hero-figures * { animation: none !important; }
+    .ed-hero-inner { animation: none !important; }
+    .ed-hero, .ed-kicker i, .ed-feat-art, .ed-feat-tint { transition: none !important; }
 }
+
+
+/* Timeline hero: copy on the left, a four-stage diagram on the right */
+.ed-feat-copy:not([hidden]) {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+    align-items: center;
+}
+.ed-feat-text { max-width: 640px; }
+.tl-diagram { margin: 0; }
+.tl-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tl-diagram text { text-anchor: middle; font-family: var(--font-ui); fill: #17251E; }
+.tl-diagram .tl-card { stroke: none; }
+.tl-diagram .tl-c1 { fill: var(--primary); }
+.tl-diagram .tl-c2 { fill: var(--secondary); }
+.tl-diagram .tl-c3 { fill: #FAD9BC; }
+.tl-diagram .tl-c4 { fill: #DDD2F2; }
+.tl-diagram .tl-year { font-family: var(--font-heading); font-size: 24px; }
+.tl-diagram .tl-name { font-size: 13.5px; font-weight: 600; }
+.tl-diagram .tl-sub { font-size: 12px; fill: #3C4F45; }
+.tl-diagram .tl-on { fill: var(--text-inverse); }
+.tl-diagram .tl-sub.tl-on { fill: color-mix(in srgb, var(--text-inverse) 88%, transparent); }
+.tl-diagram .tl-pill { stroke: none; }
+.tl-diagram .tl-start { fill: #DDD2F2; }
+.tl-diagram .tl-end { fill: var(--accent); }
+.tl-diagram .tl-pill-t { font-size: 13.5px; font-weight: 600; }
+.tl-diagram .tl-line { stroke: var(--text-secondary); stroke-width: 1.5; fill: none; }
+.tl-diagram .tl-head { fill: var(--text-secondary); }
+@media (max-width: 900px) {
+    .ed-feat-copy:not([hidden]) { grid-template-columns: 1fr; gap: 2rem; }
+    .tl-diagram { max-width: 520px; }
+}
+
+/* Homepage: sections settle into place as you scroll, then you scroll again for the next one.
+   Sections keep their natural height; a longer one simply settles at its top. Only on a large, fine-pointer screen with motion allowed; "proximity" never traps a long section. */
+@media (min-width: 900px) and (min-height: 600px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html:has(.ed-hero) { scroll-snap-type: y proximity; scroll-padding-top: 64px; }
+    .ed-hero, .ed-index, .ed-speaking, .ed-connect { scroll-snap-align: start; }
+    footer[role="contentinfo"] { scroll-snap-align: end; }
+}
+
+/* Dark theme: the brand colours are light, so text on them goes dark */
+[data-theme="dark"] .tl-diagram .tl-on { fill: var(--text-inverse); }
+[data-theme="dark"] .tl-diagram .tl-sub.tl-on { fill: color-mix(in srgb, var(--text-inverse) 85%, transparent); }
+
+/* Diagram year cards are links into the timeline */
+.tl-diagram .tl-link { cursor: pointer; transition: transform 0.25s ease, filter 0.25s ease; outline: none; }
+.tl-diagram .tl-link:hover, .tl-diagram .tl-link:focus-visible { transform: translateY(-3px); filter: brightness(1.06) drop-shadow(0 6px 10px rgba(15, 60, 50, 0.18)); }
+.tl-diagram .tl-link:focus-visible .tl-card { stroke: var(--accent); stroke-width: 3; }
+
+/* Speaking rows are links to the matching session */
+a.ed-agenda-row { text-decoration: none; color: inherit; transition: background 0.2s ease; }
+a.ed-agenda-row:hover .what, a.ed-agenda-row:focus-visible .what { color: var(--primary); }
+a.ed-agenda-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .tl-diagram .tl-link { transition: none; } .tl-diagram .tl-link:hover { transform: none; } }

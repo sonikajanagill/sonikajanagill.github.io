@@ -13,40 +13,112 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-10V4EY9X70"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-10V4EY9X70');
+    </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="../styles.css?v=20260927">
-    <link rel="stylesheet" href="../speaking-styles.css">
+    <link rel="stylesheet" href="../styles.css?v=20261226">
+    <link rel="stylesheet" href="../timeline.css?v=20261226">
+    <link rel="stylesheet" href="../speaking-styles.css?v=20261226">
 
     <!-- Shared Speaking Data -->
-    <script src="../speaking-data.js?v=20260927"></script>
+    <script src="../speaking-data.js?v=20261226"></script>
 </head>
 <body>
     <div id="nav-placeholder"></div>
-    <script src="/scripts/nav.js?v=20260927"></script>
+    <script src="/scripts/nav.js?v=20261226"></script>
 
     <!-- Speaking Header -->
     <header class="page-hero">
         <h1>Speaking</h1>
-        <p>I speak on AI in the SDLC, RAG, AI agents, QuantumAI and MLOps, at conferences, workshops and community sessions.</p>
+        <p>I speak on AI agents, harness engineering, AI in the SDLC, RAG, and MLOps at conferences, workshops, and community sessions.</p>
         <div class="sj-hero-cta">
             <a href="/contact.html?subject=speaking" class="sj-cta-button">Book me to speak</a>
+            <a href="#organisers" class="sj-cta-secondary">Speaker kit</a>
         </div>
     </header>
 
     <main id="main-content">
 
-    <!-- Speaking Grid -->
-    <section class="speaking-section">
+    <div class="container articles-layout">
+        <!-- Sessions on a timeline -->
+        <section class="articles-feed" aria-label="Speaking sessions">
+            <ol class="timeline" id="speakingGrid">
+                <!-- Populated from speaking-data.js -->
+            </ol>
+        </section>
+
+        <!-- Search and type -->
+        <aside class="articles-side" aria-label="Search and filter sessions">
+            <form class="articles-search" role="search" onsubmit="return false">
+                <label class="sr-only" for="sessionSearch">Search sessions</label>
+                <input type="search" id="sessionSearch" placeholder="Search sessions (press /)" autocomplete="off">
+            </form>
+            <h2 class="side-heading">Type</h2>
+            <div class="topic-list" id="speakingFilter" role="group" aria-label="Filter by type">
+                <!-- Populated from speaking-data.js -->
+            </div>
+            <h2 class="side-heading">Topics</h2>
+            <div class="topic-list" id="tagList" role="group" aria-label="Filter by topic">
+                <!-- Populated from speaking-data.js -->
+            </div>
+            <p class="side-count" id="resultCount" aria-live="polite"></p>
+            <button type="button" class="side-reset" id="resetFilters" hidden>Clear filters</button>
+        </aside>
+    </div>
+
+    <!-- For Event Organisers -->
+    <section id="organisers" class="organiser-section" aria-labelledby="organisers-heading">
         <div class="container">
-            <div class="speaking-grid" id="speakingGrid">
-                <!-- Sessions will be populated by JavaScript -->
+            <div class="organiser-card">
+                <div class="organiser-head">
+                    <h2 id="organisers-heading">For event organisers</h2>
+                    <p>Everything you need for a programme page or introduction.</p>
+                </div>
+                <div class="organiser-grid">
+                    <div>
+                        <h3>Short bio</h3>
+                        <p id="speakerBio" class="organiser-bio">Sonika Janagill is a Google Developer Expert in Cloud AI &amp; Google Cloud, 3x Google Certified, and a Sr Staff Data Engineer with 20 years of enterprise experience. She builds production agentic AI systems and MLOps platforms on Google Cloud, and co-instructs the Women Coding Community AI Learning Series.</p>
+                        <div class="organiser-actions">
+                            <button type="button" class="speaking-action" id="copyBioBtn">Copy bio</button>
+                            <a href="/img/sonika_googleio.jpeg" download="sonika-janagill-headshot.jpg" class="speaking-action speaking-action-event">Download headshot</a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Core talk topics</h3>
+                        <ul class="organiser-list">
+                            <li>Agentic AI, ADK, and multi-agent architectures</li>
+                            <li>Harness engineering &amp; governed Agent Skills</li>
+                            <li>AI in the SDLC, CI/CD, and loop engineering</li>
+                            <li>Production MLOps &amp; cost-optimised GCP platforms</li>
+                            <li>Small &amp; open models in enterprise commerce</li>
+                        </ul>
+                        <p class="organiser-meta"><strong>Availability:</strong> In-person across the UK &amp; Europe; virtual worldwide. Based in Watford, UK.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     </main>
+    <!-- Recording player: opens in place, loads YouTube only when a recording is clicked -->
+    <dialog id="videoDialog" class="video-dialog" aria-labelledby="videoDialogTitle">
+        <div class="video-dialog-bar">
+            <h2 id="videoDialogTitle">Recording</h2>
+            <button type="button" class="video-dialog-close" id="videoDialogClose" aria-label="Close player">&times;</button>
+        </div>
+        <div class="video-dialog-frame" id="videoDialogFrame"></div>
+        <p class="video-dialog-foot"><a id="videoDialogYT" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube &#8599;</a></p>
+    </dialog>
+
     <!-- Footer -->
     <footer role="contentinfo">
         <div class="footer-content">
@@ -56,68 +128,245 @@
 
     <!-- Speaking Rendering Script -->
     <script>
-        function renderSessions(sessions) {
-            const grid = document.getElementById('speakingGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
+        function getSessionCategory(session) {
+            if (session.category) return session.category;
+            if (session.series) return 'series:' + session.series;
+            if ((session.tags || []).some(t => /workshop/i.test(t)) || /DevCamp/i.test(session.event || '')) return 'workshop';
+            return 'conference';
+        }
 
-            if (sessions.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">No sessions found.</p>';
+        const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const yearOf = d => { const m = String(d).match(/\d{4}/); return m ? m[0] : ''; };
+        const LABELS = { all: 'All', conference: 'Conferences & talks', workshop: 'Workshops' };
+        const labelOf = c => LABELS[c] || c.replace(/^series:/, '');
+        const ICON = {
+            slides: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+            video: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+            event: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>'
+        };
+
+        const feed = document.getElementById('speakingGrid');
+        const search = document.getElementById('sessionSearch');
+        const typeList = document.getElementById('speakingFilter');
+        const countEl = document.getElementById('resultCount');
+        const resetBtn = document.getElementById('resetFilters');
+        const tagList = document.getElementById('tagList');
+        const state = { q: '', cat: 'all', tag: 'all' };
+
+        const catCounts = { all: speakingData.length };
+        speakingData.forEach(s => { const c = getSessionCategory(s); catCounts[c] = (catCounts[c] || 0) + 1; });
+        const catOrder = ['all', 'conference', 'workshop'].concat(Object.keys(catCounts).filter(c => c.startsWith('series:')).sort().reverse());
+        typeList.innerHTML = catOrder
+            .filter(c => catCounts[c])
+            .map(c => `<button type="button" class="topic-chip" data-category="${esc(c)}" aria-pressed="${c === 'all'}">${esc(labelOf(c))} <span>${catCounts[c]}</span></button>`).join('');
+
+        // Hashtag chips: tags on at least two sessions but not on all of them, most used first
+        const tagCounts = {};
+        speakingData.forEach(s => (s.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+        const tagNames = Object.keys(tagCounts).filter(t => tagCounts[t] >= 2 && tagCounts[t] < speakingData.length).sort((a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b));
+        tagList.innerHTML = tagNames.map(t => `<button type="button" class="topic-chip" data-tag="${esc(t)}" aria-pressed="false">#${esc(t)} <span>${tagCounts[t]}</span></button>`).join('');
+
+        function matches(s) {
+            if (state.cat !== 'all' && getSessionCategory(s) !== state.cat) return false;
+            if (state.tag !== 'all' && !(s.tags || []).includes(state.tag)) return false;
+            if (!state.q) return true;
+            const hay = [s.title, s.subtitle, s.event, s.organiser, s.description, (s.tags || []).join(' ')].join(' ').toLowerCase();
+            return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+        }
+
+        function actions(s) {
+            let h = '';
+            if (s.slidesUrl) {
+                const href = s.slidesType === 'html' ? '/speaking/' + s.slidesUrl : s.slidesUrl;
+                h += `<a href="${esc(href)}" class="speaking-action" target="_blank" rel="noopener noreferrer">${ICON.slides} ${s.slidesType === 'pdf' ? 'PDF Slides' : 'View Slides'}</a>`;
+            }
+            (s.recordings || []).forEach(r => {
+                h += `<a href="${esc(r.url)}" class="speaking-action speaking-action-youtube" target="_blank" rel="noopener noreferrer">${ICON.video} ${esc(r.label)}</a>`;
+            });
+            if (s.youtubeUrl) h += `<a href="${esc(s.youtubeUrl)}" class="speaking-action speaking-action-youtube" target="_blank" rel="noopener noreferrer">${ICON.video} Watch Recording</a>`;
+            if (s.eventUrl) h += `<a href="${esc(s.eventUrl)}" class="speaking-action speaking-action-event" target="_blank" rel="noopener noreferrer">${ICON.event} Event Page</a>`;
+            return h
+                ? `<div class="speaking-actions">${h}</div>`
+                : `<p class="speaking-actions-note">${esc(s.statusNote || 'Slides and recording coming soon')}</p>`;
+        }
+
+        function render() {
+            const list = speakingData.filter(matches);
+            countEl.textContent = list.length === speakingData.length ? speakingData.length + ' sessions' : list.length + ' of ' + speakingData.length + ' sessions';
+            resetBtn.hidden = state.cat === 'all' && state.tag === 'all' && !state.q;
+            typeList.querySelectorAll('.topic-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === state.cat)));
+            tagList.querySelectorAll('.topic-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tag === state.tag)));
+
+            if (!list.length) {
+                feed.innerHTML = '<li class="tl-empty">No sessions match. Try a different word or <button type="button" class="side-reset" id="emptyReset">clear the filters</button>.</li>';
+                document.getElementById('emptyReset').addEventListener('click', reset);
                 return;
             }
 
-            sessions.forEach(session => {
-                const card = document.createElement('div');
-                card.className = 'speaking-card';
-
-                const tagsHTML = session.tags.map(tag => `<span class="speaking-tag">#${tag}</span>`).join('');
-
-                // Build action links
-                let actionsHTML = '';
-
-                if (session.slidesUrl) {
-                    const slidesLabel = session.slidesType === 'pdf' ? 'PDF Slides' : 'View Slides';
-                    actionsHTML += `<a href="${session.slidesUrl}" class="speaking-action" target="_blank" rel="noopener noreferrer">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        ${slidesLabel}
-                    </a>`;
-                }
-
-                if (session.youtubeUrl) {
-                    actionsHTML += `<a href="${session.youtubeUrl}" class="speaking-action speaking-action-youtube" target="_blank" rel="noopener noreferrer">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        Watch Recording
-                    </a>`;
-                }
-
-                if (session.eventUrl) {
-                    actionsHTML += `<a href="${session.eventUrl}" class="speaking-action speaking-action-event" target="_blank" rel="noopener noreferrer">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        Event Page
-                    </a>`;
-                }
-
-                card.innerHTML = `
-                    ${session.image ? `<div class="speaking-image"><img src="../${session.image}" alt="${session.title}"></div>` : ''}
-                    <div class="speaking-content">
-                        <div class="speaking-event-info">
-                            <span class="speaking-date">${session.date}</span>
-                            <span class="speaking-event-name">${session.event}</span>
+            let lastYear = '';
+            feed.innerHTML = list.map((s, i) => {
+                const y = yearOf(s.date);
+                const marker = y !== lastYear ? `<li class="tl-year" aria-hidden="true"><span>${y}</span></li>` : '';
+                lastYear = y;
+                const tags = (s.tags || []).slice(0, 4).map(t => `<button type="button" class="tl-tag" data-tag="${esc(t)}" aria-pressed="${t === state.tag}" title="Show sessions tagged ${esc(t)}">#${esc(t)}</button>`).join('');
+                const img = s.image ? `<div class="tl-img"><img src="../${esc(s.image)}" alt="" loading="lazy"></div>` : '';
+                return marker + `
+                <li class="tl-item" id="session-${esc(s.id)}" style="--i:${i % 4}">
+                    <time class="tl-date">${esc(s.date)}</time>
+                    <div class="tl-card${s.image ? '' : ' tl-card--plain'}">
+                        ${img}
+                        <div class="tl-body">
+                            <p class="tl-event">${esc(s.event)}</p>
+                            <h2 class="tl-title">${esc(s.title)}</h2>
+                            ${s.subtitle ? `<p class="tl-sub">${esc(s.subtitle)}</p>` : ''}
+                            <p class="tl-desc tl-desc--full">${esc(s.description)}</p>
+                            <p class="tl-meta">${tags}</p>
+                            ${actions(s)}
                         </div>
-                        <h2 class="speaking-title">${session.title}</h2>
-                        ${session.subtitle ? `<p class="speaking-subtitle">${session.subtitle}</p>` : ''}
-                        <p class="speaking-description">${session.description}</p>
-                        <div class="speaking-tags">${tagsHTML}</div>
-                        <div class="speaking-actions">${actionsHTML}</div>
                     </div>
-                `;
-                grid.appendChild(card);
-            });
+                </li>`;
+            }).join('');
+            observe();
         }
 
-        // Render on load
+        let io;
+        function observe() {
+            const items = feed.querySelectorAll('.tl-item');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                items.forEach(el => el.classList.add('is-in'));
+                return;
+            }
+            if (io) io.disconnect();
+            io = new IntersectionObserver(entries => entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+            }), { rootMargin: '0px 0px -8% 0px' });
+            items.forEach((el, i) => { if (i < 2) el.classList.add('is-in'); else io.observe(el); });
+        }
+
+        function syncUrl() {
+            const p = new URLSearchParams();
+            if (state.cat !== 'all') p.set('category', state.cat);
+            if (state.tag !== 'all') p.set('tag', state.tag);
+            if (state.q) p.set('q', state.q);
+            const qs = p.toString();
+            try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) {}
+        }
+        function reset() { state.q = ''; state.cat = 'all'; state.tag = 'all'; search.value = ''; syncUrl(); render(); }
+
+        // Render on load + wire filters & copy bio
         document.addEventListener('DOMContentLoaded', () => {
-            renderSessions(speakingData);
+            const params = new URLSearchParams(location.search);
+            if (catCounts[params.get('category')]) state.cat = params.get('category');
+            if (tagCounts[params.get('tag')] >= 2) state.tag = params.get('tag');
+            if (params.get('q')) { state.q = params.get('q'); search.value = state.q; }
+            render();
+
+            function toFeedTop() {
+                const top = feed.getBoundingClientRect().top;
+                if (top < 0) window.scrollTo({ top: window.scrollY + top - 96, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }
+            feed.addEventListener('click', e => {
+                const b = e.target.closest('.tl-tag');
+                if (!b) return;
+                state.tag = state.tag === b.dataset.tag ? 'all' : b.dataset.tag;
+                syncUrl(); render(); toFeedTop();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+                const t = e.target;
+                if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+                e.preventDefault(); search.focus(); search.select();
+            });
+
+
+            // ---- Recording player (native <dialog>; the iframe is created only on click) ----
+            const vDialog = document.getElementById('videoDialog');
+            const vFrame = document.getElementById('videoDialogFrame');
+            const vTitle = document.getElementById('videoDialogTitle');
+            const vLink = document.getElementById('videoDialogYT');
+
+            function youtubeParts(href) {
+                try {
+                    const u = new URL(href);
+                    let id = '';
+                    if (u.hostname === 'youtu.be') id = u.pathname.slice(1);
+                    else if (/(^|\.)youtube\.com$/.test(u.hostname)) id = u.searchParams.get('v') || '';
+                    if (!/^[\w-]{11}$/.test(id)) return null;
+                    const t = (u.searchParams.get('t') || '').match(/^(\d+)/);
+                    return { id, start: t ? +t[1] : 0 };
+                } catch (e) { return null; }
+            }
+
+            function closeVideo() { if (vDialog.open) vDialog.close(); }
+            vDialog.addEventListener('close', () => { vFrame.innerHTML = ''; });
+            document.getElementById('videoDialogClose').addEventListener('click', closeVideo);
+            vDialog.addEventListener('click', e => { if (e.target === vDialog) closeVideo(); }); // backdrop click
+
+            feed.addEventListener('click', e => {
+                const a = e.target.closest('a.speaking-action-youtube');
+                if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // keep new-tab behaviour
+                if (typeof vDialog.showModal !== 'function') return; // old browser: follow the link
+                const v = youtubeParts(a.href);
+                if (!v) return;
+                e.preventDefault();
+                const item = a.closest('.tl-item');
+                const talk = item ? item.querySelector('.tl-title').textContent : 'Recording';
+                const label = a.textContent.trim();
+                vTitle.textContent = label && label !== 'Watch Recording' ? talk + ': ' + label : talk;
+                vLink.href = a.href;
+                const src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0' + (v.start ? '&start=' + v.start : '');
+                const f = document.createElement('iframe');
+                f.src = src;
+                f.title = vTitle.textContent;
+                f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+                f.allowFullscreen = true;
+                f.referrerPolicy = 'strict-origin-when-cross-origin';
+                vFrame.replaceChildren(f);
+                vDialog.showModal();
+            });
+
+            // Deep links: /speaking/#session-11 scrolls to that card and highlights it
+            function jumpToSession(instant) {
+                const m = location.hash.match(/^#session-(\d+)$/);
+                if (!m) return;
+                let el = document.getElementById('session-' + m[1]);
+                if (!el) { reset(); el = document.getElementById('session-' + m[1]); }
+                if (!el) return;
+                el.classList.add('is-in');
+                el.scrollIntoView({ block: 'center', behavior: instant === true || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                feed.querySelectorAll('.is-target').forEach(n => n.classList.remove('is-target'));
+                el.classList.add('is-target');
+                setTimeout(() => el.classList.remove('is-target'), 3500);
+            }
+            jumpToSession(true);
+            // images and fonts can shift the layout, so settle once more when the page has loaded
+            window.addEventListener('load', () => { if (/^#session-\d+$/.test(location.hash)) jumpToSession(true); });
+            window.addEventListener('hashchange', () => jumpToSession());
+
+            typeList.addEventListener('click', e => {
+                const b = e.target.closest('[data-category]');
+                if (!b) return;
+                state.cat = b.dataset.category; syncUrl(); render();
+            });
+            tagList.addEventListener('click', e => {
+                const b = e.target.closest('[data-tag]');
+                if (!b) return;
+                state.tag = state.tag === b.dataset.tag ? 'all' : b.dataset.tag; syncUrl(); render();
+            });
+            search.addEventListener('input', () => { state.q = search.value.trim(); syncUrl(); render(); });
+            resetBtn.addEventListener('click', reset);
+
+            const copyBtn = document.getElementById('copyBioBtn');
+            const bioEl = document.getElementById('speakerBio');
+            if (copyBtn && bioEl && navigator.clipboard) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(bioEl.textContent.trim());
+                        copyBtn.textContent = 'Copied';
+                        setTimeout(() => { copyBtn.textContent = 'Copy bio'; }, 2000);
+                    } catch (_) {}
+                });
+            }
         });
     </script>
 </body>

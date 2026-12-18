@@ -13,224 +13,162 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-10V4EY9X70"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-10V4EY9X70');
+    </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="styles.css?v=20260927">
+    <link rel="stylesheet" href="styles.css?v=20261226">
     <style>
-        /* Contact page specific styles */
-        /* Contact hero uses shared .page-hero styles from styles.css */
+        .page-hero .crumbs { margin: 0 0 1.25rem; font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); }
+        .page-hero .crumbs a { color: inherit; text-decoration: none; }
+        .page-hero .crumbs a:hover { color: var(--primary); }
+        .page-hero .crumbs span { margin: 0 0.5rem; }
 
-        /* Prominent contact links grid */
-        .contact-links-grid {
+        .contact-rows { margin-top: 0.5rem; }
+        .contact-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
-            gap: 0.5rem;
-            max-width: 35%;
-            margin: 0 auto;
-            padding: 3rem 0;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 2rem;
+            padding: 1.75rem 0;
+            transition: background 0.3s ease;
         }
-
-        .contact-link-card {
-            background: var(--bg-card);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 0.5rem 0.5rem;
-            text-align: center;
-            text-decoration: none;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-link-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--primary);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .contact-link-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .contact-link-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 24px var(--shadow), 0 0 20px var(--glow);
-        }
-
-        .contact-link-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-link-image {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .contact-link-card .link-label {
-            font-size: 1.125rem;
-            font-weight: 700;
+        .contact-row + .contact-row { border-top: 1px solid var(--border); }
+        .contact-row.is-focus { background: var(--primary-soft); box-shadow: -1.25rem 0 0 var(--primary-soft), 1.25rem 0 0 var(--primary-soft); }
+        .contact-row h2::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.6rem; border-radius: 50%; background: var(--dot, var(--primary)); }
+        #speaking h2 { --dot: var(--primary); }
+        #mentoring h2 { --dot: var(--secondary); }
+        .contact-row:nth-child(3) h2 { --dot: var(--accent); }
+        .contact-row:nth-child(4) h2 { --dot: var(--accent-2); }
+        .contact-row h2 {
+            margin: 0;
+            font-family: var(--font-ui);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
             color: var(--text-primary);
-            letter-spacing: 0.5px;
-            transition: var(--transition);
         }
+        .contact-row p { margin: 0 0 1.1rem; color: var(--text-secondary); line-height: 1.7; max-width: 52ch; }
+        .contact-row p:last-child { margin-bottom: 0; }
+        .contact-row a.inline { color: var(--primary); }
 
-        .contact-link-card:hover .link-label {
-            color: var(--primary);
+        .contact-card {
+            margin: 3rem 0 1rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--bg-card)), var(--bg-card) 60%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
         }
-
-        .contact-link-card .link-sublabel {
-            font-size: 0.875rem;
-            color: var(--text-tertiary);
-            font-weight: 500;
+        .contact-card-label { margin: 0 0 0.25rem; font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-secondary); }
+        .contact-email {
+            margin: 0 0 1.25rem;
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: clamp(1.75rem, 4.6vw, 3.25rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            overflow-wrap: anywhere;
         }
-
-        .contact-link-card .arrow {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-size: 1.5rem;
-            color: var(--primary);
-            opacity: 0;
-            transform: translate(-4px, 4px);
-            transition: var(--transition);
+        .contact-email a { color: inherit; text-decoration: none; }
+        .contact-email a:hover { color: var(--primary); }
+        .contact-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+        .contact-social { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+        .contact-social a { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; }
+        .contact-social a:hover { color: var(--primary); }
+        .contact-where { margin: 0; font-size: 0.875rem; color: var(--text-tertiary); }
+        .contact-copy-btn {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-fast);
         }
+        .contact-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        .contact-link-card:hover .arrow {
-            opacity: 1;
-            transform: translate(0, 0);
-        }
-
-        @media (max-width: 768px) {
-            .contact-links-grid {
-                grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-                gap: 0.5rem;
-                padding: 0.5rem 0;
-                max-width: 100%;
-            }
-
-            .contact-hero h1 {
-                font-size: 2rem;
-            }
-
-            .contact-link-card {
-                padding: 1.5rem 1rem;
-            }
-
-            .contact-link-image {
-                width: 56px;
-                height: 56px;
-            }
+        @media (max-width: 760px) {
+            .contact-row { grid-template-columns: 1fr; gap: 0.75rem; padding: 1.4rem 0; }
+            .contact-card { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
     <div id="nav-placeholder"></div>
-    <script src="/scripts/nav.js?v=20260927"></script>
+    <script src="/scripts/nav.js?v=20261226"></script>
 
     <!-- Hero Section -->
     <header class="page-hero">
-        <h1>Get In Touch</h1>
-        <p>I'm always interested in discussing AI transformation, collaboration opportunities, and speaking engagements.</p>
+        <p class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span>Contact</p>
+        <h1>Contact</h1>
+        <p>Get in touch about speaking, mentoring, collaborations or anything else. I usually reply within a day or two.</p>
     </header>
 
-    <!-- Main Content -->
     <main id="main-content">
     <div class="container">
-        <!-- Primary Contact Methods - Prominent Grid -->
-        <section id="contact-methods" class="section reveal" aria-labelledby="methods-heading">
-            <div class="contact-links-grid">
-                <a href="mailto:hello@sonikajanagill.com" class="contact-link-card" aria-label="Email">
-                    <img src="img/email-icon.png" alt="Email" class="contact-link-image">
-                </a>
-
-                <a href="https://linkedin.com/in/sonikaj" target="_blank" rel="noopener noreferrer" class="contact-link-card" aria-label="LinkedIn">
-                    <img src="img/linkedin-icon.png" alt="LinkedIn" class="contact-link-image">
-                </a>
-
-                <a href="https://github.com/sonikajanagill" target="_blank" rel="noopener noreferrer" class="contact-link-card" aria-label="GitHub">
-                    <img src="img/github-icon.png" alt="GitHub" class="contact-link-image">
-                </a>
-
-                <a href="https://medium.sonikajanagill.com" target="_blank" rel="noopener noreferrer" class="contact-link-card" aria-label="Medium">
-                    <img src="img/medium-icon.png" alt="Medium" class="contact-link-image">
-                </a>
-            </div>
-            <p id="contactIntent" class="section-subtitle" style="text-align: center; max-width: 100%; display: none;"></p>
-        </section>
-
-        <!-- Collaboration Areas -->
-        <section id="contact-options" class="section reveal" aria-labelledby="contact-heading">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">How We Can Work Together</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Speaking Engagements</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
-                        Available for conference talks, workshops, and technical presentations on agentic AI, ADK, Gemini Enterprise Agent Platform, agentic ecommerce, and Google Cloud architecture.
-                    </p>
+        <div class="contact-rows">
+            <section class="contact-row" id="speaking" data-intent="speaking" aria-labelledby="h-speaking">
+                <h2 id="h-speaking">Speaking</h2>
+                <div>
+                    <p>Conference talks, workshops and technical sessions on agentic AI, ADK, Google Agent Platform and Google Cloud. Helpful to include the event, date, format (in person or virtual) and audience.</p>
+                    <a class="ed-btn ed-btn-primary" href="mailto:hello@sonikajanagill.com?subject=Speaking%20enquiry">Invite me to speak <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <div class="skill-category">
-                    <h3>Collaboration Opportunities</h3>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
-                        Open to technical writing, content creation, open source contributions, and consulting engagements focused on agentic systems, ecommerce AI, and cloud-native solutions.
-                    </p>
+            </section>
+            <section class="contact-row" id="mentoring" data-intent="mentoring" aria-labelledby="h-mentoring">
+                <h2 id="h-mentoring">Mentoring</h2>
+                <div>
+                    <p>Mid-career moves into AI, Google Cloud certifications, and getting from tutorial to production. Through Women Coding Community I mentor both long-term and ad hoc. Otherwise book a session on Topmate. <a class="inline" href="/mentoring.html">How mentoring works</a>.</p>
+                    <div class="ed-hero-actions">
+                        <a class="ed-btn ed-btn-primary" href="https://mentorship.womencodingcommunity.com/mentorship" target="_blank" rel="noopener noreferrer">Through WCC <span aria-hidden="true">&rarr;</span></a>
+                        <a class="ed-btn ed-btn-secondary" href="https://topmate.io/sonikaj" target="_blank" rel="noopener noreferrer">On Topmate</a>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            <section class="contact-row" id="collaboration" aria-labelledby="h-collab">
+                <h2 id="h-collab">Collaboration</h2>
+                <div>
+                    <p>Technical writing, open source, and consulting on agentic systems. Tell me what you are building and what is getting in the way.</p>
+                    <a class="ed-btn ed-btn-secondary" href="mailto:hello@sonikajanagill.com?subject=Collaboration">Start a conversation</a>
+                </div>
+            </section>
+            <section class="contact-row" id="general" aria-labelledby="h-general">
+                <h2 id="h-general">General enquiries</h2>
+                <div><p>For anything else, email <a class="inline" href="mailto:hello@sonikajanagill.com">hello@sonikajanagill.com</a>.</p></div>
+            </section>
+        </div>
 
-        <!-- Topics of Interest Section -->
-        <section id="topics" class="section reveal" aria-labelledby="topics-heading">
-            <h2 class="section-title" id="topics-heading" style="text-align: center;">Topics I Love to Discuss</h2>
-
-            <div class="achievements" style="margin-top: 2rem;">
-                <div class="achievement-card">
-                    <h3>Agentic AI & ADK</h3>
-                    <p>Multi-agent systems, Google Agent Development Kit, autonomous workflows</p>
-                </div>
-                <div class="achievement-card">
-                    <h3>Agentic Ecommerce</h3>
-                    <p>AI-driven commerce, personalisation agents, intelligent automation at scale</p>
-                </div>
-                <div class="achievement-card">
-                    <h3>Gemini Enterprise Agent Platform & Google Cloud</h3>
-                    <p>MLOps pipelines, model deployment, cloud-native AI architecture</p>
-                </div>
-                <div class="achievement-card">
-                    <h3>Community & Mentoring</h3>
-                    <p>GDE volunteering, Women Coding Community, technical writing, developer advocacy</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Location & Availability Section -->
-        <section id="availability" class="section reveal" aria-labelledby="availability-heading">
-            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
-                <h2 class="section-title" id="availability-heading">Location & Availability</h2>
-                <p style="font-size: 1.125rem; line-height: 1.8; color: var(--text-secondary); margin-top: 1rem;">
-                    Based in <strong>Watford, UK</strong>
-                </p>
-                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-secondary); margin-top: 1rem;">
-                    Available for remote consulting, virtual speaking engagements, and in-person events in the UK and Europe.
-                    Response time is typically within 24-48 hours.
-                </p>
+        <section class="contact-card" aria-label="Email and social links">
+            <p class="contact-card-label">Say hello:</p>
+            <p class="contact-email"><a href="mailto:hello@sonikajanagill.com" id="contactEmailText">hello@sonikajanagill.com</a></p>
+            <button type="button" class="contact-copy-btn" id="copyEmailBtn">Copy email</button>
+            <div class="contact-card-foot">
+                <ul class="contact-social" aria-label="Social links">
+                    <li><a href="https://linkedin.com/in/sonikaj" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/sonikajanagill" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://g.dev/sonika" target="_blank" rel="noopener noreferrer">Google Developer profile</a></li>
+                    <li><a href="https://medium.sonikajanagill.com" target="_blank" rel="noopener noreferrer">Medium</a></li>
+                    <li><a href="https://dev.to/sonikaj" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+                    <li><a href="https://www.credly.com/users/sonika-janagill" target="_blank" rel="noopener noreferrer">Credly</a></li>
+                    <li><a href="/feed.xml">RSS</a></li>
+                </ul>
+                <p class="contact-where">Based in Watford, UK. Remote, and in person across the UK and Europe.</p>
             </div>
         </section>
     </div>
-
     </main>
+
     <!-- Footer -->
     <footer role="contentinfo">
         <div class="footer-content">
@@ -239,26 +177,27 @@
     </footer>
 
     <script>
-        // Preset the email subject when arriving from a CTA (?subject=speaking|mentoring)
+        // Arriving from a CTA (?subject=speaking|mentoring): highlight the matching row
         (function () {
-            const presets = {
-                speaking: { subject: 'Speaking enquiry', note: 'Inviting me to speak? Use the email link below: the subject line is already set.' },
-                mentoring: { subject: 'Mentoring request', note: 'Requesting mentoring? Use the email link below: the subject line is already set.' }
-            };
-            const preset = presets[new URLSearchParams(window.location.search).get('subject')];
-            if (!preset) return;
-            const emailLink = document.getElementById('emailContactLink');
-            if (emailLink) emailLink.href += '?subject=' + encodeURIComponent(preset.subject);
-            const intent = document.getElementById('contactIntent');
-            if (intent) { intent.textContent = preset.note; intent.style.display = 'block'; }
+            const key = new URLSearchParams(window.location.search).get('subject');
+            const row = key && document.querySelector('.contact-row[data-intent="' + CSS.escape(key) + '"]');
+            if (!row) return;
+            row.classList.add('is-focus');
+            row.scrollIntoView({ block: 'center' });
         })();
 
-        // Scroll reveal
-        const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-        }, { threshold: 0.1 });
-        revealEls.forEach(el => revealObserver.observe(el));
+        // Copy email button
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const contactEmailText = document.getElementById('contactEmailText');
+        if (copyEmailBtn && contactEmailText && navigator.clipboard) {
+            copyEmailBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(contactEmailText.textContent.trim());
+                    copyEmailBtn.textContent = 'Copied';
+                    setTimeout(() => { copyEmailBtn.textContent = 'Copy email'; }, 2000);
+                } catch (_) {}
+            });
+        }
     </script>
 </body>
 </html>

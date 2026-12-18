@@ -3,6 +3,138 @@
    =========================== */
 
 /* Speaking header uses shared .page-hero styles from styles.css */
+.sj-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    transition: var(--transition);
+}
+.sj-cta-secondary:hover {
+    background: var(--primary-soft);
+}
+
+/* ===========================
+   Filter Bar
+   =========================== */
+
+.speaking-filter-section {
+    background: color-mix(in srgb, var(--bg-main) 92%, transparent);
+    padding: 1.1rem 0;
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.speaking-filter {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.speaking-actions-note {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    margin: 0.25rem 0 0;
+}
+
+/* ===========================
+   Organiser Kit
+   =========================== */
+
+.organiser-section {
+    padding: 1rem 0 3.5rem;
+}
+
+.organiser-card {
+    max-width: none;
+    margin: 0;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.organiser-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.organiser-head h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 400;
+    margin: 0 0 0.25rem;
+    color: var(--text-primary);
+}
+
+.organiser-head p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.organiser-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+}
+
+.organiser-grid h3 {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+    margin: 0 0 0.75rem;
+}
+
+.organiser-bio {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0 0 1.25rem;
+}
+
+.organiser-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.organiser-actions button.speaking-action {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.organiser-list {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+}
+
+.organiser-meta {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
 
 /* ===========================
    Speaking Grid
@@ -15,10 +147,9 @@
 
 .speaking-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    max-width: 900px;
-    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: start;
 }
 
 .speaking-card {
@@ -179,6 +310,7 @@
 
 @media (max-width: 768px) {
     .speaking-grid {
+        grid-template-columns: 1fr;
         gap: 1.5rem;
     }
 
@@ -197,4 +329,41 @@
     .speaking-action {
         justify-content: center;
     }
+
+    .organiser-card {
+        padding: 1.5rem;
+    }
+
+    .organiser-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
 }
+
+/* ---- Recording player ---- */
+.video-dialog {
+    width: min(960px, 94vw);
+    max-width: none;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+.video-dialog::backdrop { background: rgba(8, 16, 12, 0.72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.video-dialog[open] { animation: vd-in 0.25s ease both; }
+@keyframes vd-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+.video-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.1rem 0.85rem 1.4rem; }
+.video-dialog-bar h2 { margin: 0; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+.video-dialog-close { flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: var(--bg-secondary); color: var(--text-primary); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+.video-dialog-close:hover { background: var(--primary); color: var(--text-inverse); }
+.video-dialog-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.video-dialog-frame { aspect-ratio: 16 / 9; background: #000; }
+.video-dialog-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-dialog-foot { margin: 0; padding: 0.7rem 1.4rem 0.9rem; font-size: 0.875rem; text-align: right; }
+.video-dialog-foot a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .video-dialog[open] { animation: none; } }

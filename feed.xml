@@ -41,7 +41,7 @@
 
     <item>
         <title>Google Cloud&apos;s Agent Ops Stack: Why Deployment Is No Longer the Hard Part</title>
-        <description>The Gemini Enterprise Agent Platform shifts the conversation from deployment to governance. We are leaving the era of the Request/Response cycle and entering the era of the Long-Lived Agentic Session.</description>
+        <description>The Google Agent Platform shifts the conversation from deployment to governance. We are leaving the era of the Request/Response cycle and entering the era of the Long-Lived Agentic Session.</description>
         <link>https://sonikajanagill.com/articles/agent-ops-stack/</link>
         <guid isPermaLink="true">https://sonikajanagill.com/articles/agent-ops-stack/</guid>
         <pubDate>25 Apr 2026 12:00:00 GMT</pubDate>
