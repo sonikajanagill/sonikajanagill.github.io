@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositories - Sonika Janagill | Google Developer Expert</title>
+    <meta name="description" content="Open source code from Sonika Janagill: AI agents, ADK, MLOps and Google Cloud examples that go with her talks and articles.">
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://sonikajanagill.com/repositories/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-10V4EY9X70"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-10V4EY9X70');
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/styles.css?v=20261226">
+    <style>
+        .page-hero .crumbs { margin: 0 0 1.25rem; font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); }
+        .page-hero .crumbs a { color: inherit; text-decoration: none; }
+        .page-hero .crumbs a:hover { color: var(--primary); }
+        .page-hero .crumbs span { margin: 0 0.5rem; }
+        .repo-section { padding: 1rem 0 3rem; }
+        .repo-section h2 { margin: 2.5rem 0 0.25rem; font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--secondary); }
+        .repo-section .repo-list { margin-top: 0.75rem; }
+        .repo-more { margin-top: 2rem; }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+    <script src="/scripts/nav.js?v=20261226"></script>
+
+    <header class="page-hero">
+        <p class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span>Repositories</p>
+        <h1>Repositories</h1>
+        <p>The code behind the talks and articles. Anything published with a page of its own lives under this domain, the rest is on GitHub.</p>
+    </header>
+
+    <main id="main-content">
+    <div class="container repo-section">
+        <section aria-labelledby="live-heading" id="liveSection" hidden>
+            <h2 id="live-heading">Live on this site</h2>
+            <div class="repo-list" id="liveRepos"></div>
+        </section>
+        <section aria-labelledby="gh-heading">
+            <h2 id="gh-heading">On GitHub</h2>
+            <div class="repo-list" id="ghRepos"></div>
+        </section>
+        <p class="repo-more"><a class="ed-btn ed-btn-secondary" href="https://github.com/sonikajanagill?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Sonika Janagill. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/repos-data.js?v=20261226"></script>
+    <script>
+        (function () {
+            const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+            const fmt = d => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+            const item = r => `
+                <a class="repo-item" href="${esc(r.url)}"${r.onSite ? '' : ' target="_blank" rel="noopener noreferrer"'}>
+                    <h3>${esc(r.name)}</h3>
+                    ${r.description ? `<p>${esc(r.description.trim())}</p>` : ''}
+                    <div class="repo-meta">
+                        ${r.onSite ? '<span class="repo-chip">Live on this site</span>' : ''}
+                        ${r.language ? `<span>${esc(r.language)}</span>` : ''}
+                        <span>Updated ${esc(fmt(r.pushed))}</span>
+                    </div>
+                </a>`;
+            if (typeof reposData === 'undefined') return;
+            const live = reposData.filter(r => r.onSite);
+            const rest = reposData.filter(r => !r.onSite);
+            document.getElementById('liveRepos').innerHTML = live.map(item).join('');
+            document.getElementById('ghRepos').innerHTML = rest.map(item).join('');
+            if (live.length) document.getElementById('liveSection').hidden = false;
+        })();
+    </script>
+</body>
+</html>

@@ -13,45 +13,59 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-10V4EY9X70"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-10V4EY9X70');
+    </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="../styles.css?v=20260927">
-    <link rel="stylesheet" href="../articles-styles.css?v=20260927">
+    <link rel="stylesheet" href="../styles.css?v=20261226">
+    <link rel="stylesheet" href="../timeline.css?v=20261226">
+    <link rel="stylesheet" href="../articles-styles.css?v=20261226">
     
     <!-- Shared Articles Data -->
-    <script src="../articles-data.js?v=20260927"></script>
+    <script src="../articles-data.js?v=20261226"></script>
 </head>
 <body>
     <div id="nav-placeholder"></div>
-    <script src="/scripts/nav.js?v=20260927"></script>
+    <script src="/scripts/nav.js?v=20261226"></script>
 
     <!-- Articles Header -->
     <header class="page-hero">
         <h1>Articles</h1>
         <p>Insights on AI, MLOps, and enterprise transformation</p>
+        <p class="hero-elsewhere">I also write on <a href="https://medium.sonikajanagill.com" target="_blank" rel="noopener noreferrer">Medium</a>, <a href="https://dev.to/sonikaj" target="_blank" rel="noopener noreferrer">dev.to</a> and the <a href="https://www.womencodingcommunity.com/blog" target="_blank" rel="noopener noreferrer">Women Coding Community blog</a>.</p>
     </header>
 
     <main id="main-content">
-    <!-- Hashtag Filter -->
-    <section class="articles-filter-section">
-        <div class="container">
-            <div class="hashtag-filter" id="hashtagFilter">
-                <button class="hashtag-btn active" data-tag="all">All articles</button>
-                <!-- Tag chips populated from articles-data.js -->
-            </div>
-        </div>
-    </section>
+    <div class="container articles-layout">
+        <!-- Timeline of articles, one card at a time -->
+        <section class="articles-feed" aria-label="Articles">
+            <ol class="timeline" id="articlesGrid">
+                <!-- Populated from articles-data.js -->
+            </ol>
+        </section>
 
-    <!-- Articles Grid -->
-    <section class="articles-section">
-        <div class="container">
-            <div class="articles-grid" id="articlesGrid">
-                <!-- Articles will be populated by JavaScript -->
+        <!-- Search and topics -->
+        <aside class="articles-side" aria-label="Search and filter articles">
+            <form class="articles-search" role="search" onsubmit="return false">
+                <label class="sr-only" for="articleSearch">Search articles</label>
+                <input type="search" id="articleSearch" placeholder="Search articles (press /)" autocomplete="off">
+            </form>
+            <h2 class="side-heading">Topics</h2>
+            <div class="topic-list" id="topicList" role="group" aria-label="Filter by topic">
+                <!-- Populated from articles-data.js -->
             </div>
-        </div>
-    </section>
-
+            <p class="side-count" id="resultCount" aria-live="polite"></p>
+            <button type="button" class="side-reset" id="resetFilters" hidden>Clear filters</button>
+        </aside>
+    </div>
     </main>
     <!-- Footer -->
     <footer role="contentinfo">
@@ -62,98 +76,127 @@
 
     <!-- Articles Data and Filter Script -->
     <script>
-        // Adjust URLs for articles page (add ../ prefix for relative paths)
-        const articles = articlesData.map(article => ({
-            ...article,
-            url: '../' + article.url,
-            image: '../' + article.image
-        }));
+        // Article URLs are relative to the site root; this page lives one level down
+        const articles = articlesData.map(a => ({ ...a, url: '../' + a.url, image: '../' + a.image }));
+        const tagsOf = a => Array.isArray(a.tags) ? a.tags : [a.tag];
+        const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-        function renderArticles(filteredArticles) {
-            const grid = document.getElementById('articlesGrid');
-            grid.innerHTML = '';
+        const feed = document.getElementById('articlesGrid');
+        const search = document.getElementById('articleSearch');
+        const topicList = document.getElementById('topicList');
+        const countEl = document.getElementById('resultCount');
+        const resetBtn = document.getElementById('resetFilters');
+        const state = { q: '', tag: 'all' };
 
-            if (filteredArticles.length === 0) {
-                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">No articles found with this tag.</p>';
+        // Topic chips: every tag used by at least two articles, most used first
+        const counts = {};
+        articles.forEach(a => tagsOf(a).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+        const topics = Object.keys(counts).filter(t => counts[t] >= 2).sort((x, y) => counts[y] - counts[x] || x.localeCompare(y));
+        topicList.innerHTML =
+            `<button type="button" class="topic-chip" data-tag="all" aria-pressed="true">All <span>${articles.length}</span></button>` +
+            topics.map(t => `<button type="button" class="topic-chip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)} <span>${counts[t]}</span></button>`).join('');
+
+        function monthYear(d) { return d; } // dates are already "May 2026" style strings
+        function yearOf(d) { const m = String(d).match(/\d{4}/); return m ? m[0] : ''; }
+
+        function matches(a) {
+            if (state.tag !== 'all' && !tagsOf(a).includes(state.tag)) return false;
+            if (!state.q) return true;
+            const hay = (a.title + ' ' + a.description + ' ' + tagsOf(a).join(' ') + ' ' + (a.subtitle || '')).toLowerCase();
+            return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+        }
+
+        function render() {
+            const list = articles.filter(matches);
+            countEl.textContent = list.length === articles.length ? articles.length + ' articles' : list.length + ' of ' + articles.length + ' articles';
+            resetBtn.hidden = state.tag === 'all' && !state.q;
+            topicList.querySelectorAll('.topic-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tag === state.tag)));
+
+            if (!list.length) {
+                feed.innerHTML = '<li class="tl-empty">No articles match. Try a different word or <button type="button" class="side-reset" id="emptyReset">clear the filters</button>.</li>';
+                document.getElementById('emptyReset').addEventListener('click', reset);
                 return;
             }
 
-            filteredArticles.forEach(article => {
-                const cardLink = document.createElement('a');
-                cardLink.href = article.url;
-                cardLink.className = 'article-card-link';
-                // Handle both single tag (legacy) and multiple tags
-                const tags = Array.isArray(article.tags) ? article.tags : [article.tag];
-                const tagsHTML = tags.map(tag => `<span class="article-tag">#${tag}</span>`).join('');
-                cardLink.innerHTML = `
-                    <article class="article-card">
-                        <div class="article-image">
-                            <img src="${article.image}" alt="${article.title}">
-                            <span class="article-date">${article.date}</span>
+            let lastYear = '';
+            feed.innerHTML = list.map((a, i) => {
+                const y = yearOf(a.date);
+                const marker = y !== lastYear ? `<li class="tl-year" aria-hidden="true"><span>${y}</span></li>` : '';
+                lastYear = y;
+                const tags = tagsOf(a).slice(0, 3).map(t => `<button type="button" class="tl-tag" data-tag="${esc(t)}" aria-pressed="${t === state.tag}" title="Show articles tagged ${esc(t)}">#${esc(t)}</button>`).join('');
+                return marker + `
+                <li class="tl-item" style="--i:${i % 4}">
+                    <time class="tl-date">${esc(a.date)}</time>
+                    <div class="tl-card">
+                        <div class="tl-img"><img src="${esc(a.image)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"></div>
+                        <div class="tl-body">
+                            <h2 class="tl-title"><a class="tl-link" href="${esc(a.url)}">${esc(a.title)}</a></h2>
+                            <p class="tl-meta">${a.readTime ? '<span>' + esc(a.readTime) + '</span>' : ''}${tags}</p>
+                            <p class="tl-desc">${esc(a.description)}</p>
                         </div>
-                        <div class="article-content">
-                            <div class="article-title">${article.title}</div>
-                            <div class="article-meta">
-                                <div class="article-tags-scroll">
-                                    ${tagsHTML}
-                                </div>
-                                <span class="article-read-time">${article.readTime || ''}</span>
-                            </div>
-                            <p>${article.description}</p>
-                        </div>
-                    </article>
-                `;
-                grid.appendChild(cardLink);
-            });
+                    </div>
+                </li>`;
+            }).join('');
+            observe();
         }
 
-        // Build tag chips from the data: preferred brand tags first, only if an article carries them
-        const preferredTags = ['AI Agents', 'RAG', 'MLOps', 'GCP', 'AWS', 'Quantum', 'Career', 'Security', 'Leadership'];
-        const allTags = new Set(articles.flatMap(a => Array.isArray(a.tags) ? a.tags : [a.tag]));
-        const filterContainer = document.getElementById('hashtagFilter');
-        preferredTags.filter(t => allTags.has(t)).forEach(tag => {
-            const btn = document.createElement('button');
-            btn.className = 'hashtag-btn';
-            btn.dataset.tag = tag;
-            btn.textContent = '#' + tag;
-            filterContainer.appendChild(btn);
-        });
-
-        // Filter functionality
-        const filterButtons = document.querySelectorAll('.hashtag-btn');
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Update active button
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                // Filter articles
-                const tag = btn.dataset.tag;
-                const filtered = tag === 'all'
-                    ? articles
-                    : articles.filter(a => {
-                        const tags = Array.isArray(a.tags) ? a.tags : [a.tag];
-                        return tags.includes(tag);
-                    });
-
-                renderArticles(filtered);
-            });
-        });
-
-        // Check for tag query parameter and auto-filter if present
-        const urlParams = new URLSearchParams(window.location.search);
-        const tagParam = urlParams.get('tag');
-        
-        if (tagParam) {
-            // Find and click the corresponding filter button
-            const targetBtn = Array.from(filterButtons).find(btn => btn.dataset.tag === tagParam);
-            if (targetBtn) {
-                targetBtn.click();
+        // Cards fade up as they scroll into view
+        let io;
+        function observe() {
+            const items = feed.querySelectorAll('.tl-item');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                items.forEach(el => el.classList.add('is-in'));
+                return;
             }
-        } else {
-            // Initial render with all articles
-            renderArticles(articles);
+            if (io) io.disconnect();
+            io = new IntersectionObserver(entries => entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+            }), { rootMargin: '0px 0px -8% 0px' });
+            items.forEach((el, i) => { if (i < 2) el.classList.add('is-in'); else io.observe(el); });
         }
+
+        function syncUrl() {
+            const p = new URLSearchParams();
+            if (state.tag !== 'all') p.set('tag', state.tag);
+            if (state.q) p.set('q', state.q);
+            const qs = p.toString();
+            try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) {}
+        }
+
+        function reset() { state.q = ''; state.tag = 'all'; search.value = ''; syncUrl(); render(); }
+
+        // Scroll the list back into view after a filter change made from further down the page
+        function toFeedTop() {
+            const top = feed.getBoundingClientRect().top;
+            if (top < 0) window.scrollTo({ top: window.scrollY + top - 96, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
+        feed.addEventListener('click', e => {
+            const b = e.target.closest('.tl-tag');
+            if (!b) return;
+            state.tag = state.tag === b.dataset.tag ? 'all' : b.dataset.tag;
+            syncUrl(); render(); toFeedTop();
+        });
+        // Press / to jump to search
+        document.addEventListener('keydown', e => {
+            if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+            const t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+            e.preventDefault(); search.focus(); search.select();
+        });
+        topicList.addEventListener('click', e => {
+            const b = e.target.closest('.topic-chip');
+            if (!b) return;
+            state.tag = b.dataset.tag;
+            syncUrl(); render(); toFeedTop();
+        });
+        search.addEventListener('input', () => { state.q = search.value.trim(); syncUrl(); render(); });
+        resetBtn.addEventListener('click', reset);
+
+        // Deep links: ?tag=AI%20Agents and ?q=harness
+        const params = new URLSearchParams(location.search);
+        if (params.get('tag') && (params.get('tag') === 'all' || counts[params.get('tag')])) state.tag = params.get('tag');
+        if (params.get('q')) { state.q = params.get('q'); search.value = state.q; }
+        render();
     </script>
 </body>
 </html>

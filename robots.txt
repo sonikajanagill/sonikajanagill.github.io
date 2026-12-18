@@ -4,3 +4,5 @@ Allow: /
 
 # Sitemap location
 Sitemap: https://sonikajanagill.com/sitemap.xml
+
+# Plain-language summary for AI assistants: https://sonikajanagill.com/llms.txt

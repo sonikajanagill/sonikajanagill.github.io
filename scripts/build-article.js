@@ -239,13 +239,13 @@ function generateHtml(article, bodyHtml) {
     <link rel="icon" type="image/png" href="${SITE_CONFIG.favicon}">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="../../styles.css?v=20260927">
-    <link rel="stylesheet" href="../article-styles.css?v=20260927">
+    <link rel="stylesheet" href="../../styles.css?v=20261226">
+    <link rel="stylesheet" href="../article-styles.css?v=20261226">
 </head>
 <body>
     <!-- Navigation (shared with every page, see /scripts/nav.js) -->
     <div id="nav-placeholder"></div>
-    <script src="/scripts/nav.js?v=20260927"></script>
+    <script src="/scripts/nav.js?v=20261226"></script>
 
     <!-- Blog Header -->
     <header class="blog-header">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mentoring - Sonika Janagill | Google Developer Expert</title>
-    <meta name="description" content="Mentoring with Sonika Janagill: career transitions into AI/ML, cloud certifications, and support for women in tech.">
+    <meta name="description" content="Mentoring with Sonika Janagill, long-term and ad hoc: career transitions into AI/ML, cloud architecture and data engineering, certifications, and technical career growth.">
 
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -13,30 +13,157 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-10V4EY9X70"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-10V4EY9X70');
+    </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="styles.css?v=20260927">
+    <link rel="stylesheet" href="styles.css?v=20261226">
+    <style>
+        .mentor-hero.page-hero { padding-bottom: 3.5rem; }
+        .mentor-hero-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+        .mentor-hero .ed-kicker-line { margin: 0 0 1rem; font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary); }
+        .mentor-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+        .mentor-who-copy { max-width: 70ch; margin-bottom: 0; }
+        @media (max-width: 900px) { .mentor-hero-grid { grid-template-columns: 1fr; gap: 2rem; } }
+        .mentor-who { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3rem; align-items: center; }
+        .mentor-who .section-subtitle { max-width: none; margin-bottom: 0; }
+        .mentor-diagram { margin: 0; }
+        .mentor-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+        .mentor-diagram text { text-anchor: middle; font-family: var(--font-ui); fill: var(--text-secondary); }
+        .mentor-diagram .md-box { stroke: none; }
+        .mentor-diagram .md-mentor { fill: var(--primary); }
+        .mentor-diagram .md-mentee { fill: var(--secondary); }
+        .mentor-diagram .md-mentor ~ text.md-on, .mentor-diagram text.md-on { fill: var(--text-inverse); }
+        .mentor-diagram .md-title { font-family: var(--font-heading); font-size: 20px; fill: var(--text-primary); }
+        .mentor-diagram .md-title.md-on { fill: var(--text-inverse); }
+        .mentor-diagram .md-sub { font-size: 12.5px; }
+        .mentor-diagram .md-sub.md-on { fill: color-mix(in srgb, var(--text-inverse) 88%, transparent); }
+        .mentor-diagram .md-out-mentor { fill: color-mix(in srgb, var(--primary) 20%, var(--bg-card)); stroke: none; }
+        .mentor-diagram .md-out-mentee { fill: color-mix(in srgb, var(--secondary) 20%, var(--bg-card)); stroke: none; }
+        .mentor-diagram .md-line { stroke: var(--text-tertiary); stroke-width: 1.5; fill: none; }
+        .mentor-diagram .md-head { fill: var(--text-tertiary); }
+        .mentor-diagram .md-loop { fill: var(--primary-soft); stroke: none; }
+        .mentor-diagram .md-label { text-anchor: start; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; fill: var(--primary); }
+        .mentor-diagram .md-node { stroke: none; }
+        .mentor-diagram .md-n1 { fill: #BFE5D8; }
+        .mentor-diagram .md-n2 { fill: #BFDDE4; }
+        .mentor-diagram .md-n3 { fill: #FAD9BC; }
+        .mentor-diagram .md-n4 { fill: #DDD2F2; }
+        .mentor-diagram .md-node-t { font-size: 13.5px; font-weight: 600; fill: #17251E; }
+        .mentor-diagram .md-pill { fill: var(--accent); stroke: none; }
+        .mentor-diagram .md-pill-t { font-size: 13.5px; font-weight: 600; fill: #17251E; }
+        @media (max-width: 900px) { .mentor-who { grid-template-columns: 1fr; gap: 2rem; } .mentor-diagram { max-width: 520px; } }
+        .mentor-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.75rem; }
+        .mentor-route { padding: 1.75rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+        .mentor-route h3 { margin: 0; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 400; letter-spacing: -0.02em; color: var(--text-primary); }
+        .mentor-route p { margin: 0 0 0.5rem; color: var(--text-secondary); line-height: 1.65; }
+        .mentor-route p a { color: var(--primary); }
+        #what .achievements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 900px) { #what .achievements { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { #what .achievements { grid-template-columns: 1fr; } }
+        .mentor-other { margin-top: 1.5rem; color: var(--text-secondary); }
+        .mentor-other a { color: var(--primary); }
+        @media (max-width: 760px) { .mentor-routes { grid-template-columns: 1fr; } }
+            [data-theme="dark"] .mentor-diagram text.md-on, [data-theme="dark"] .mentor-diagram .md-title.md-on { fill: var(--text-inverse); }
+        [data-theme="dark"] .mentor-diagram .md-sub.md-on { fill: color-mix(in srgb, var(--text-inverse) 85%, transparent); }
+    </style>
 </head>
 <body>
     <div id="nav-placeholder"></div>
-    <script src="/scripts/nav.js?v=20260927"></script>
+    <script src="/scripts/nav.js?v=20261226"></script>
 
     <!-- Mentoring Header -->
-    <header class="page-hero">
-        <h1>Mentoring</h1>
-        <p>Honest, practical guidance from someone who made the leap from enterprise Java to production AI.</p>
+    <header class="page-hero mentor-hero">
+        <div class="mentor-hero-grid">
+            <div class="mentor-hero-copy">
+                <p class="ed-kicker-line">Mentoring</p>
+                <h1>Mentoring that lifts both of us</h1>
+                <p>Honest, practical guidance from someone who made the leap from enterprise Java to production AI.</p>
+                <div class="mentor-hero-actions">
+                    <a class="ed-btn ed-btn-primary" href="#how">How to request <span aria-hidden="true">&darr;</span></a>
+                    <a class="ed-btn ed-btn-secondary" href="#what">What I help with</a>
+                </div>
+            </div>
+                <figure class="mentor-diagram">
+                <svg viewBox="0 0 520 440" role="img" aria-labelledby="md-title md-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="md-title">How mentoring lifts both mentor and mentee</title>
+                    <desc id="md-desc">A mentor and a mentee feed a shared loop of goals, guidance, practice and reflection. The loop produces growth for both people, which together builds stronger teams and a stronger community.</desc>
+                    <defs>
+                        <marker id="md-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="md-head"/></marker>
+                    </defs>
+
+                    <!-- Mentor and mentee -->
+                    <rect class="md-box md-mentor" x="10" y="10" width="225" height="84" rx="14"/>
+                    <text class="md-title md-on" x="122.5" y="40">Mentor</text>
+                    <text class="md-sub md-on" x="122.5" y="62">Experience, honest feedback</text>
+                    <text class="md-sub md-on" x="122.5" y="79">and an open door</text>
+
+                    <rect class="md-box md-mentee" x="285" y="10" width="225" height="84" rx="14"/>
+                    <text class="md-title md-on" x="397.5" y="40">Mentee</text>
+                    <text class="md-sub md-on" x="397.5" y="62">Curiosity, clear goals</text>
+                    <text class="md-sub md-on" x="397.5" y="79">and consistent effort</text>
+
+                    <line class="md-line" x1="243" y1="52" x2="277" y2="52" marker-start="url(#md-arrow)" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="122" y1="94" x2="122" y2="124" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="397" y1="94" x2="397" y2="124" marker-end="url(#md-arrow)"/>
+
+                    <!-- The loop -->
+                    <rect class="md-loop" x="10" y="128" width="500" height="120" rx="16"/>
+                    <text class="md-label" x="28" y="152">THE MENTORING LOOP</text>
+                    <g>
+                        <rect class="md-node md-n1" x="26" y="168" width="96" height="40" rx="10"/><text class="md-node-t" x="74" y="193">Goals</text>
+                        <rect class="md-node md-n2" x="150" y="168" width="96" height="40" rx="10"/><text class="md-node-t" x="198" y="193">Guidance</text>
+                        <rect class="md-node md-n3" x="274" y="168" width="96" height="40" rx="10"/><text class="md-node-t" x="322" y="193">Practice</text>
+                        <rect class="md-node md-n4" x="398" y="168" width="96" height="40" rx="10"/><text class="md-node-t" x="446" y="193">Reflection</text>
+                    </g>
+                    <line class="md-line" x1="124" y1="188" x2="148" y2="188" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="248" y1="188" x2="272" y2="188" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="372" y1="188" x2="396" y2="188" marker-end="url(#md-arrow)"/>
+                    <path class="md-line" d="M446 210 V230 H74 V212" fill="none" marker-end="url(#md-arrow)"/>
+
+                    <line class="md-line" x1="122" y1="248" x2="122" y2="278" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="397" y1="248" x2="397" y2="278" marker-end="url(#md-arrow)"/>
+
+                    <!-- Outcomes -->
+                    <rect class="md-box md-out-mentor" x="10" y="282" width="225" height="84" rx="14"/>
+                    <text class="md-title" x="122.5" y="312">Mentor grows</text>
+                    <text class="md-sub" x="122.5" y="334">Fresh perspective, leadership</text>
+                    <text class="md-sub" x="122.5" y="351">and the joy of giving back</text>
+
+                    <rect class="md-box md-out-mentee" x="285" y="282" width="225" height="84" rx="14"/>
+                    <text class="md-title" x="397.5" y="312">Mentee grows</text>
+                    <text class="md-sub" x="397.5" y="334">Clarity, new skills</text>
+                    <text class="md-sub" x="397.5" y="351">and the confidence to lead</text>
+
+                    <line class="md-line" x1="122" y1="366" x2="122" y2="394" marker-end="url(#md-arrow)"/>
+                    <line class="md-line" x1="397" y1="366" x2="397" y2="394" marker-end="url(#md-arrow)"/>
+                    <rect class="md-pill" x="90" y="398" width="340" height="34" rx="17"/>
+                    <text class="md-pill-t" x="260" y="420">Stronger teams, a stronger community</text>
+                </svg>
+            </figure>
+        </div>
     </header>
 
     <main id="main-content">
     <div class="container">
-        <!-- Who it's for -->
+        <!-- Who I'm looking for -->
         <section id="who" class="section reveal" aria-labelledby="who-heading">
-            <h2 class="section-title" id="who-heading">Who it's for</h2>
-            <p class="section-subtitle">
-                Engineers moving into AI/ML from traditional backend roles, developers preparing for Google Cloud
-                certifications, and women in tech looking for support at any stage of their career. You don't need
-                to be starting from scratch: mid-career pivots are my speciality, because I've made one myself.
+            <h2 class="section-title" id="who-heading">Who I'm looking for</h2>
+            <p class="section-subtitle mentor-who-copy">
+                Curious, proactive people interested in AI, data engineering or modern software development. You might be
+                moving from traditional development into AI/ML, building your cloud architecture skills, or growing as a
+                technical leader. I particularly welcome people with clear goals and a commitment to consistent learning,
+                and I especially encourage women and underrepresented groups in tech who are navigating technical career
+                paths. You don't need to be starting from scratch: mid-career pivots are my speciality, because I've made
+                one myself.
             </p>
         </section>
 
@@ -49,31 +176,48 @@
                     <p>Mapping your existing engineering experience onto AI/ML roles, building a realistic learning plan, and choosing projects that prove production skills, not just tutorial completion.</p>
                 </div>
                 <div class="achievement-card">
+                    <h3>AI engineering &amp; implementation</h3>
+                    <p>Strategies for taking AI from prototype to production, including enterprise e-commerce solutions and knowing when simpler engineering does the job.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>Cloud architecture &amp; data engineering</h3>
+                    <p>Designing on Google Cloud, data pipelines, and CI/CD using infrastructure as code.</p>
+                </div>
+                <div class="achievement-card">
                     <h3>Cloud certifications</h3>
                     <p>Study strategy for Google Cloud Professional Cloud Architect and Professional ML Engineer, based on passing (and renewing) them while working full time.</p>
                 </div>
                 <div class="achievement-card">
-                    <h3>Women in tech</h3>
-                    <p>Support through the Women Coding Community, where I co-instruct the AI Learning Series: guiding 100+ developers from "never touched AI" to building production RAG systems.</p>
+                    <h3>Technical career growth</h3>
+                    <p>Evolving your career path, balancing technical depth with business awareness, and keeping work and life in proportion.</p>
                 </div>
                 <div class="achievement-card">
-                    <h3>Speaking &amp; visibility</h3>
+                    <h3>Visibility &amp; technical advocacy</h3>
                     <p>Getting your first conference talk accepted, writing technical articles that get read, and building a public portfolio of your work.</p>
                 </div>
             </div>
+            <p class="mentor-other">Through the <a href="https://www.womencodingcommunity.com/" target="_blank" rel="noopener noreferrer">Women Coding Community</a> I also co-instruct the AI Learning Series, guiding 100+ developers from "never touched AI" to building production RAG systems.</p>
         </section>
 
         <!-- How to request -->
         <section id="how" class="section reveal" aria-labelledby="how-heading">
             <h2 class="section-title" id="how-heading">How to request mentoring</h2>
             <p class="section-subtitle">
-                Send me a short note about where you are now and what you're working towards. I take on a small
-                number of mentees at a time so I can give each one real attention, if I'm at capacity, I'll point
-                you at the Women Coding Community programmes instead.
+                I take on a small number of mentees at a time, so each one gets real attention. Pick the route that fits you.
             </p>
-            <div class="sj-hero-cta" style="justify-content: flex-start;">
-                <a href="/contact.html?subject=mentoring" class="sj-cta-button">Request mentoring</a>
+            <div class="mentor-routes">
+                <div class="mentor-route">
+                    <h3>Part of Women Coding Community?</h3>
+                    <p>Most of my mentoring happens through the community&rsquo;s mentorship programme, both long-term and ad hoc. Join the programme, or go straight to <a href="https://mentorship.womencodingcommunity.com/mentorship/mentors?keyword=sonika" target="_blank" rel="noopener noreferrer">my profile</a>.</p>
+                    <a class="ed-btn ed-btn-primary" href="https://mentorship.womencodingcommunity.com/mentorship" target="_blank" rel="noopener noreferrer">Request through WCC <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="mentor-route">
+                    <h3>Not part of WCC?</h3>
+                    <p>Book a session with me on Topmate and tell me a little about where you are and where you are heading.</p>
+                    <a class="ed-btn ed-btn-secondary" href="https://topmate.io/sonikaj" target="_blank" rel="noopener noreferrer">Book on Topmate <span aria-hidden="true">&rarr;</span></a>
+                </div>
             </div>
+            <p class="mentor-other">Something else? <a href="/contact.html?subject=mentoring">Email me</a>.</p>
         </section>
     </div>
 

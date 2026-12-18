@@ -45,7 +45,7 @@ All body text must meet WCAG AA contrast (4.5:1) in both themes.
 
 ## Logo / monogram
 
-`img/brand/sj-monogram.svg`: "SJ" in Fraunces inside a sun/leaf ring (emerald ring, apricot rays, leaf at top-right). `img/brand/favicon.svg` is the tile version used as the site favicon. Use the monogram as a watermark on blog covers: **bottom-right, ~5% of image width**.
+`img/brand/sj-monogram.svg` and `img/brand/favicon.svg` are the same mark: a lowercase italic Fraunces "sj" (letters converted to outlines, so it renders the same everywhere, including as an `<img>` or favicon) on an emerald `#0F8A6D` rounded tile, with a faint 32px grid echoing the homepage hero grid and the dot of the "j" in apricot `#F2A05F` as the sunrise. It is static: it does not change with theme or time of day. Do not add rays, leaves or extra detail; it has to survive at 16px. Use it as a watermark on blog covers: **bottom-right, ~5% of image width**.
 
 ## Motif set
 
