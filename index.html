@@ -34,6 +34,8 @@
     <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
     <link rel="apple-touch-icon" href="/img/brand/favicon.svg?v=20261226">
 
+    <link rel="canonical" href="https://sonikajanagill.com/">
+
     <!-- RSS Feed -->
     <link rel="alternate" type="application/rss+xml" title="Sonika Janagill - Articles" href="/feed.xml">
 
@@ -305,7 +307,7 @@
                 const tag = tags[0] ? `#${tags[0]}` : '';
                 const meta = [a.date, a.readTime].filter(Boolean).join(' &middot; ');
                 return `
-                <a class="ed-row" href="${a.url}">
+                <a class="ed-row" href="/${a.url}">
                     <span class="ed-row-num">${String(i + 1).padStart(2, '0')}</span>
                     <div>
                         <h3 class="ed-row-title">${a.title}</h3>

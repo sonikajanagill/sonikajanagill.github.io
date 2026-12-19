@@ -194,7 +194,14 @@
 
         // Deep links: ?tag=AI%20Agents and ?q=harness
         const params = new URLSearchParams(location.search);
-        if (params.get('tag') && (params.get('tag') === 'all' || counts[params.get('tag')])) state.tag = params.get('tag');
+        /* Match ?tag= ignoring case and spaces, so "Agentic Commerce" finds "AgenticCommerce" */
+        const normTag = t => String(t).toLowerCase().replace(/[\s_-]+/g, '');
+        const wanted = params.get('tag');
+        if (wanted === 'all') state.tag = 'all';
+        else if (wanted) {
+            const hit = Object.keys(counts).find(t => normTag(t) === normTag(wanted));
+            if (hit) state.tag = hit;
+        }
         if (params.get('q')) { state.q = params.get('q'); search.value = state.q; }
         render();
     </script>
