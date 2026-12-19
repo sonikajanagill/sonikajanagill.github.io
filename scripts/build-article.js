@@ -194,8 +194,7 @@ function parseFrontmatter(content) {
 const SITE_CONFIG = {
     author: 'Sonika Janagill',
     siteUrl: 'https://sonikajanagill.com',
-    favicon: '../../img/Sonika_Salmon.jpeg',
-    copyrightYear: '2026'
+    favicon: '../../img/Sonika_Salmon.jpeg'
 };
 
 // HTML template
@@ -320,7 +319,7 @@ ${bodyHtml}
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; ${SITE_CONFIG.copyrightYear} ${SITE_CONFIG.author}. All rights reserved.</p>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> ${SITE_CONFIG.author}. All rights reserved.</p>
         </div>
     </footer>
 
