@@ -29,6 +29,8 @@ const staticPages = [
     { loc: 'https://sonikajanagill.com/mentoring.html', priority: '0.7', changefreq: 'monthly' },
     { loc: 'https://sonikajanagill.com/articles/', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://sonikajanagill.com/speaking/', priority: '0.7', changefreq: 'monthly' },
+    { loc: 'https://sonikajanagill.com/ai-timeline.html', priority: '0.8', changefreq: 'monthly' },
+    { loc: 'https://sonikajanagill.com/for-ai.html', priority: '0.5', changefreq: 'monthly' },
 ];
 
 // Convert article date to ISO format (approximate)

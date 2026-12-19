@@ -9,8 +9,6 @@
     <meta name="keywords" content="AI, Agentic Commerce, Ecommerce, Open Models, Gemma, Google Cloud, Enterprise AI, On-Device AI">
 
     <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -19,7 +17,7 @@
     <meta property="og:title" content="Gemma 4 and the Rise of Agentic Commerce">
     <meta property="og:description" content="Gemma 4 brings native function-calling, multimodal vision, and Apache 2.0 to open models. Here's what it means for enterprise agentic commerce systems.">
     <meta property="og:url" content="https://sonikajanagill.com/articles/gemma4-agentic-commerce/">
-    <meta property="og:image" content="https://sonikajanagill.com/img/gemma4_agentic_commerce.png">
+    <meta property="og:image" content="https://sonikajanagill.com/img/gemma4_agentic_commerce.jpg">
     
     <!-- Canonical Link -->
     <link rel="canonical" href="https://sonikajanagill.com/articles/gemma4-agentic-commerce/">
@@ -82,12 +80,12 @@
     </header>
 
     <div class="article-header-image">
-        <img src="../../img/gemma4_agentic_commerce.png" alt="Gemma 4 and the Rise of Agentic Commerce">
+        <img src="../../img/gemma4_agentic_commerce.jpg" alt="Gemma 4 and the Rise of Agentic Commerce">
         <p>Image generated using <a href="https://gemini.google.com/?utm_campaign=deveco_gdemembers&utm_source=deveco">Gemini</a></p>
     </div>
 
     <!-- Blog Content -->
-    <main class="blog-content">
+    <main id="main-content" class="blog-content">
         <a href="../" class="back-link">← Back to Articles</a>
 
 
@@ -157,7 +155,7 @@
 <p>Previous Gemma versions carried a custom Google licence with potential termination risks and commercial restrictions. <strong>Apache 2.0</strong> removes that blocker, enabling air-gapped, sovereign cloud, or fully on-premises deployments. Let's look at what Gemma 4 specifically brings to each of the three architecture layers.</p>
 
 <figure class="article-image">
-            <img src="../../img/gemma4_three_layer_architecture.png" alt="Three-layer agentic commerce architecture: Perception, Reasoning, Action, with Gemma 4 mapped to each layer">
+            <img src="../../img/gemma4_three_layer_architecture.jpg" alt="Three-layer agentic commerce architecture: Perception, Reasoning, Action, with Gemma 4 mapped to each layer">
             <figcaption>Gemma4 Three Layer Architecture</figcaption>
         </figure>
 <em>The three-layer model for agentic commerce. Gemma 4 provides the model capability across all three; ADK handles orchestration; UCP/ACP/MCP handle enterprise integration.</em>
@@ -200,13 +198,13 @@
 <p>The token usage data from AI Studio confirmed this precisely. For a high-resolution product catalogue scan, I observed <strong>1,168 total tokens</strong> (334 input + 834 output) on the 31B model. This breaks down as: 1,120-token visual budget plus approximately 48 tokens of overhead for learned 2D position embeddings. That ~48-token overhead is worth understanding: it's what allows the model to treat a receipt as "tall and skinny" rather than a square block of pixels, preserving OCR line-integrity for vertical formats. On the 26B MoE, the same task consumed 814 total tokens (325 input + 489 output), reflecting the MoE's more efficient routing with a smaller but still highly capable output.</p>
 
 <figure class="article-image">
-            <img src="../../img/ai_studio_31b_token_usage.png" alt="AI Studio token usage: 31B model on product catalogue scan, 1,168 tokens">
+            <img src="../../img/ai_studio_31b_token_usage.jpg" alt="AI Studio token usage: 31B model on product catalogue scan, 1,168 tokens">
             <figcaption>Ai Studio 31b Token Usage</figcaption>
         </figure>
 <em>Token usage in AI Studio: 1,168 tokens for the 31B model (334 input + 834 output). The 2D position embedding overhead of ~48 tokens sits above the 1,120-token visual budget.</em>
 
 <figure class="article-image">
-            <img src="../../img/elastic_perception_comparison.png" alt="Side-by-side: low token budget (~70) vs high token budget (~1,120) on a dense product label">
+            <img src="../../img/elastic_perception_comparison.jpg" alt="Side-by-side: low token budget (~70) vs high token budget (~1,120) on a dense product label">
             <figcaption>Elastic Perception Comparison</figcaption>
         </figure>
 <em>Elastic Perception in practice. Low budget misses fine-print detail; high budget captures the full ingredients list. Same model, different allocation.</em>
@@ -428,7 +426,7 @@ warehouse within 14 days. Assess whether this is feasible and
 <p>MCP specifically is what allows Gemma 4 to <em>see</em> live data. Without it, the agent is reasoning in a vacuum. Gemma 4 generates the structured output that UCP requires, the model capability and the commerce protocol are co-dependent.</p>
 
 <figure class="article-image">
-            <img src="../../img/gemma4_enterprise_stack.png" alt="Gemma 4 in enterprise stack: Engine (Gemma 4), Gearbox (ADK), Transmission (UCP/ACP/MCP)">
+            <img src="../../img/gemma4_enterprise_stack.jpg" alt="Gemma 4 in enterprise stack: Engine (Gemma 4), Gearbox (ADK), Transmission (UCP/ACP/MCP)">
             <figcaption>Gemma4 Enterprise Stack</figcaption>
         </figure>
 <em>The full enterprise stack. Gemma 4 is the capability layer; ADK handles orchestration; the protocol layer handles integration with existing enterprise systems.</em>
@@ -491,7 +489,7 @@ warehouse within 14 days. Assess whether this is feasible and
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; 2026 Sonika Janagill. All rights reserved.</p>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Sonika Janagill. All rights reserved.</p>
         </div>
     </footer>
 

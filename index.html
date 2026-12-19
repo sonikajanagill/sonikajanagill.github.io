@@ -7,8 +7,6 @@
     <meta name="description" content="Google Developer Expert (GDE) in Cloud AI &amp; Google Cloud | 3x Google Certified (Professional Cloud Architect, ML Engineer, Generative AI Leader). Sr Staff Data Engineer specialising in Google Agent Platform, MLOps, and enterprise AI transformation.">
 
     <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -33,6 +31,8 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
     <link rel="apple-touch-icon" href="/img/brand/favicon.svg?v=20261226">
+
+    <link rel="canonical" href="https://sonikajanagill.com/">
 
     <!-- RSS Feed -->
     <link rel="alternate" type="application/rss+xml" title="Sonika Janagill - Articles" href="/feed.xml">
@@ -103,7 +103,7 @@
                     </div>
                     <div class="ed-byline">
                         <img src="img/Sonika_Salmon.jpeg" alt="Sonika Janagill" width="44" height="44">
-                        <span>Sr Staff Data Engineer &middot; Watford, UK<br>20 years building enterprise systems</span>
+                        <span>Senior Staff Data Engineer at WPP Satalia &middot; Watford, UK<br>20 years building enterprise systems<br><a href="https://www.womencodingcommunity.com/" target="_blank" rel="noopener noreferrer">Women Coding Community Lead</a> since March 2026</span>
                     </div>
                 </div>
             </div>
@@ -114,11 +114,12 @@
                 <div class="ed-feat-text">
                     <div class="ed-kicker"><i aria-hidden="true"></i>AI timeline</div>
                     <h1 class="ed-h1" id="feat-heading">AI: the timeline we&rsquo;ve all been living through</h1>
-                    <p class="ed-lede">A satirical, interactive look at four years of the AI industry. Every bit of it happened, mostly before we had finished reading about the last bit.</p>
+                    <p class="ed-lede">Four years of AI, one month at a time. It is satire, but every bit of it really happened. How many did you catch?</p>
                     <div class="ed-hero-actions">
                         <a href="/ai-timeline.html" class="ed-btn ed-btn-primary">Explore the timeline <span aria-hidden="true">&rarr;</span></a>
                         <a href="/articles/" class="ed-btn ed-btn-secondary">Read the articles</a>
                     </div>
+                    <p class="ed-feat-byline">By Sonika Janagill &middot; Google Developer Expert</p>
                 </div>
                 <figure class="tl-diagram">
                     <svg viewBox="0 0 520 400" role="img" aria-labelledby="tl-title tl-desc" xmlns="http://www.w3.org/2000/svg">
@@ -227,12 +228,44 @@
             <div id="edArticleIndex"><!-- populated from articles-data.js --></div>
         </section>
 
-        <!-- ========== 5. Speaking band ========== -->
-        <section class="ed-speaking" aria-labelledby="speaking-heading">
+        <!-- ========== 4b. Selected work ========== -->
+        <section class="ed-wrap ed-work" aria-labelledby="work-heading">
+            <div class="ed-section-head">
+                <h2 id="work-heading">Selected work</h2>
+            </div>
+            <div class="ed-latest">
+                <div class="ed-latest-item">
+                    <div class="ed-latest-label"><span>Interactive</span><a href="/ai-timeline.html">Open &rarr;</a></div>
+                    <a class="ed-latest-title" href="/ai-timeline.html">AI: the timeline we&rsquo;ve all been living through</a>
+                    <p class="ed-latest-meta">A satirical, interactive look at four years of the AI industry.</p>
+                </div>
+                <div class="ed-latest-item">
+                    <div class="ed-latest-label"><span>Article</span><a href="/articles/harness-engineering-general/">Read &rarr;</a></div>
+                    <a class="ed-latest-title" href="/articles/harness-engineering-general/">Models Are Commodities. Harnesses Are Moats.</a>
+                    <p class="ed-latest-meta">Agent = Model + Harness. The model is available to everyone. The harness is what your competitors cannot copy.</p>
+                </div>
+                <div class="ed-latest-item">
+                    <div class="ed-latest-label"><span>Code</span><a href="https://github.com/sonikajanagill/" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+                    <a class="ed-latest-title" href="https://github.com/sonikajanagill/" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+                    <p class="ed-latest-meta">Public repositories and demos.</p>
+                </div>
+                <!-- TODO(Sonika): swap the GitHub card for a specific demo repo, or add a fourth card, once you have a repo you want featured. Add: name, one-line description, repo URL. -->
+                <!-- TODO(Sonika): add a talk card (title, event, month and year, slides or recording link) if you want a talk featured here. -->
+            </div>
+        </section>
+
+        <!-- ========== 5. Speaking band ==========
+             "Next on stage" is rendered by edRenderSpeaking() only when speaking-data.js holds an event
+             dated in the future. To bring it back, add an entry with a full date, e.g. date: '12 March 2027'.
+             Past talks show as "Where I've spoken" with month and year only. -->
+        <section class="ed-speaking" id="edSpeaking" aria-labelledby="speaking-heading">
             <div class="ed-speaking-grid">
                 <div id="edSpeakingLead">
-                    <div class="ed-eyebrow">Next on stage</div>
-                    <h2 id="speaking-heading">Speaking</h2>
+                    <div class="ed-eyebrow">Speaking</div>
+                    <h2 id="speaking-heading">Where I&rsquo;ve spoken</h2>
+                    <div class="ed-hero-actions">
+                        <a href="/speaking/" class="ed-btn ed-btn-secondary">All talks &amp; booking</a>
+                    </div>
                 </div>
                 <div id="edSpeakingList"><!-- populated from speaking-data.js --></div>
             </div>
@@ -272,7 +305,7 @@
                 const tag = tags[0] ? `#${tags[0]}` : '';
                 const meta = [a.date, a.readTime].filter(Boolean).join(' &middot; ');
                 return `
-                <a class="ed-row" href="${a.url}">
+                <a class="ed-row" href="/${a.url}">
                     <span class="ed-row-num">${String(i + 1).padStart(2, '0')}</span>
                     <div>
                         <h3 class="ed-row-title">${a.title}</h3>
@@ -293,43 +326,51 @@
         }
 
         /* ---- Speaking band ------------------------------------ */
+        function edEndDate(dateStr) {
+            const parsed = Date.parse(String(dateStr || '').split(' - ').pop().trim());
+            return Number.isNaN(parsed) ? null : parsed;
+        }
+
         function edIsUpcoming(dateStr) {
-            if (!dateStr) return false;
-            const parsed = Date.parse(dateStr.split(' - ').pop().trim());
-            if (Number.isNaN(parsed)) return false;
+            const end = edEndDate(dateStr);
+            if (end === null) return false;
             const today = new Date();
             today.setHours(0, 0, 0, 0);
-            return parsed >= today.getTime();
+            return end >= today.getTime();
+        }
+
+        /* Past talks show month and year only: "15 December 2026" -> "December 2026" */
+        function edMonthYear(dateStr) {
+            return String(dateStr || '').replace(/\b\d{1,2}\s+(?=[A-Za-z])/g, '').replace(' - ', ' to ');
+        }
+
+        function edTalks() {
+            const all = typeof speakingData === 'undefined' ? [] : speakingData;
+            const when = t => edEndDate(t.date) || 0;
+            return {
+                upcoming: all.filter(t => edIsUpcoming(t.date)).sort((a, b) => when(a) - when(b)),
+                past: all.filter(t => !edIsUpcoming(t.date)).sort((a, b) => when(b) - when(a))
+            };
         }
 
         function edRenderSpeaking() {
-            if (typeof speakingData === 'undefined' || !speakingData.length) return;
-            const latest = speakingData[0];
-            const label = edIsUpcoming(latest.date) ? 'Next on stage' : 'Recent on stage';
-            const slidesHref = latest.slidesUrl
-                ? (latest.slidesType === 'html' ? '/speaking/' + latest.slidesUrl : latest.slidesUrl)
-                : '';
-
-            const lead = document.getElementById('edSpeakingLead');
-            if (lead) {
-                lead.innerHTML = `
-                    <div class="ed-eyebrow">${label}</div>
-                    <h2 id="speaking-heading">${latest.title}</h2>
-                    <p>${latest.subtitle || latest.description || ''}</p>
-                    <div class="ed-hero-actions">
-                        ${slidesHref ? `<a href="${slidesHref}" class="ed-btn ed-btn-primary">View slides</a>` : ''}
-                        <a href="/speaking/" class="ed-btn ed-btn-secondary">All talks &amp; booking</a>
-                    </div>`;
-            }
-
+            const band = document.getElementById('edSpeaking');
             const list = document.getElementById('edSpeakingList');
-            if (list) {
-                list.innerHTML = speakingData.slice(1, 5).map(t => `
-                    <a class="ed-agenda-row" href="/speaking/#session-${t.id}">
-                        <span class="when">${t.date || 'Ongoing'}</span>
-                        <span class="what">${t.event || t.title}</span>
-                    </a>`).join('');
-            }
+            if (!band || !list) return;
+            const { upcoming, past } = edTalks();
+            if (!upcoming.length && !past.length) { band.hidden = true; return; }
+
+            const row = (t, when) => `
+                <a class="ed-agenda-row" href="/speaking/#session-${edEsc(t.id)}">
+                    <span class="when">${edEsc(when)}</span>
+                    <span class="what">${edEsc(t.title)}${t.organiser ? ', ' + edEsc(t.organiser) : ''}</span>
+                </a>`;
+
+            /* Upcoming events keep their full date; the whole group is omitted when there are none */
+            const next = upcoming.length
+                ? `<div class="ed-agenda-next"><div class="ed-eyebrow">Next on stage</div>${upcoming.map(t => row(t, t.date)).join('')}</div>`
+                : '';
+            list.innerHTML = next + past.slice(0, 5).map(t => row(t, edMonthYear(t.date) || 'Ongoing')).join('');
         }
 
         /* ---- Latest strip (article, talk, repository) -------- */
@@ -350,13 +391,14 @@
                     </div>`);
             }
 
-            if (typeof speakingData !== 'undefined' && speakingData.length) {
-                const t = speakingData[0];
+            const talk = edTalks().past[0];
+            if (talk) {
+                const t = talk;
                 items.push(`
                     <div class="ed-latest-item">
                         <div class="ed-latest-label"><span>Latest talk</span><a href="/speaking/">All talks &rarr;</a></div>
                         <a class="ed-latest-title" href="/speaking/#session-${edEsc(t.id)}">${edEsc(t.title)}</a>
-                        <p class="ed-latest-meta">${edEsc(t.date)} &middot; ${edEsc(t.event)}</p>
+                        <p class="ed-latest-meta">${edEsc(edMonthYear(t.date))} &middot; ${edEsc(t.event)}</p>
                     </div>`);
             }
 

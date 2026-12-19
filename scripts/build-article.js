@@ -194,8 +194,7 @@ function parseFrontmatter(content) {
 const SITE_CONFIG = {
     author: 'Sonika Janagill',
     siteUrl: 'https://sonikajanagill.com',
-    favicon: '../../img/Sonika_Salmon.jpeg',
-    copyrightYear: '2026'
+    favicon: '../../img/Sonika_Salmon.jpeg'
 };
 
 // HTML template
@@ -220,8 +219,6 @@ function generateHtml(article, bodyHtml) {
     <meta name="keywords" content="${tags.join(', ')}">
 
     <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -292,7 +289,7 @@ function generateHtml(article, bodyHtml) {
     </div>
 
     <!-- Blog Content -->
-    <main class="blog-content">
+    <main id="main-content" class="blog-content">
         <a href="../" class="back-link">← Back to Articles</a>
 
 ${bodyHtml}
@@ -320,7 +317,7 @@ ${bodyHtml}
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>&copy; ${SITE_CONFIG.copyrightYear} ${SITE_CONFIG.author}. All rights reserved.</p>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> ${SITE_CONFIG.author}. All rights reserved.</p>
         </div>
     </footer>
 

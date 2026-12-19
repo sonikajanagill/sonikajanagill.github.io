@@ -7,10 +7,12 @@
     <meta name="description" content="Articles on AI, MLOps, and enterprise transformation by Google Developer Expert Sonika Janagill.">
 
     <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link rel="canonical" href="https://sonikajanagill.com/articles/">
+    <meta property="og:image" content="https://sonikajanagill.com/img/Sonika_Salmon.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg?v=20261226">
@@ -194,7 +196,14 @@
 
         // Deep links: ?tag=AI%20Agents and ?q=harness
         const params = new URLSearchParams(location.search);
-        if (params.get('tag') && (params.get('tag') === 'all' || counts[params.get('tag')])) state.tag = params.get('tag');
+        /* Match ?tag= ignoring case and spaces, so "Agentic Commerce" finds "AgenticCommerce" */
+        const normTag = t => String(t).toLowerCase().replace(/[\s_-]+/g, '');
+        const wanted = params.get('tag');
+        if (wanted === 'all') state.tag = 'all';
+        else if (wanted) {
+            const hit = Object.keys(counts).find(t => normTag(t) === normTag(wanted));
+            if (hit) state.tag = hit;
+        }
         if (params.get('q')) { state.q = params.get('q'); search.value = state.q; }
         render();
     </script>

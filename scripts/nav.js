@@ -95,10 +95,19 @@
                     <li><a href="https://linkedin.com/in/sonikaj" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     <li><a href="https://github.com/sonikajanagill" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                     <li><a href="https://medium.sonikajanagill.com" target="_blank" rel="noopener noreferrer">Medium</a></li>
+                    <li><a href="https://dev.to/sonikaj" target="_blank" rel="noopener noreferrer">Dev.to</a></li>
+                    <li><a href="https://topmate.io/sonikaj" target="_blank" rel="noopener noreferrer">Topmate</a></li>
                     <li><a href="/feed.xml">RSS</a></li>
                     <li><a href="/for-ai.html">For AI</a></li>
                 </ul>`;
             footerContent.insertAdjacentHTML('afterbegin', socialHTML);
+        }
+
+        // Disclaimer, appended once to the copyright line on every page
+        const copyright = document.querySelector('footer .footer-content p');
+        if (copyright && !copyright.dataset.disclaimer) {
+            copyright.dataset.disclaimer = '1';
+            copyright.append(' Views are my own.');
         }
 
         // Full-screen menu
