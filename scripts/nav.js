@@ -103,6 +103,13 @@
             footerContent.insertAdjacentHTML('afterbegin', socialHTML);
         }
 
+        // Disclaimer, appended once to the copyright line on every page
+        const copyright = document.querySelector('footer .footer-content p');
+        if (copyright && !copyright.dataset.disclaimer) {
+            copyright.dataset.disclaimer = '1';
+            copyright.append(' Views are my own.');
+        }
+
         // Full-screen menu
         // Header is invisible at the top; gains a soft surface once the page scrolls under it
         const scrollNav = document.querySelector('nav[role="navigation"]');
