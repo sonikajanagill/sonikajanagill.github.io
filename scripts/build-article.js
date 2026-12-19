@@ -219,8 +219,6 @@ function generateHtml(article, bodyHtml) {
     <meta name="keywords" content="${tags.join(', ')}">
 
     <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -291,7 +289,7 @@ function generateHtml(article, bodyHtml) {
     </div>
 
     <!-- Blog Content -->
-    <main class="blog-content">
+    <main id="main-content" class="blog-content">
         <a href="../" class="back-link">← Back to Articles</a>
 
 ${bodyHtml}

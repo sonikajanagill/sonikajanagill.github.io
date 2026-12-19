@@ -1,6 +1,6 @@
 # sonikajanagill.github.io
 
-Personal website and blog for Sonika Janagill: AI/ML Engineer & Cloud Architect.
+Personal website and blog for Sonika Janagill: Google Developer Expert in Cloud AI & Google Cloud, Senior Staff Data Engineer and Women Coding Community Lead.
 
 **Live site:** [sonikajanagill.com](https://sonikajanagill.com)
 
